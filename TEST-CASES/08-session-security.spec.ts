@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { App, PROTECTED_ROUTES, USERS, PRODUCTS } from '../src';
+import { App, PROTECTED_ROUTES, USERS, SESSION_COOKIE } from '../src';
 
 /**
  * TC-08 | Session ও access control
@@ -74,4 +74,30 @@ test.describe('TC-08 | Session & Access Control', () => {
     expect(response?.status()).toBeGreaterThanOrEqual(400);
   });
 
+  // TC-08.9 — Positive: logout করলে session cookie মুছে যায়
+  test('TC-08.9 | Positive: logout deletes the session cookie', async ({ context }) => {
+    await app.login.login(USERS.standard.username, USERS.standard.password);
+    await app.inventory.expectLoaded();
+    const before = (await context.cookies()).map((c) => c.name);
+    expect(before).toContain(SESSION_COOKIE);
+    await app.inventory.logout();
+    const after = (await context.cookies()).map((c) => c.name);
+    expect(after).not.toContain(SESSION_COOKIE);
+  });
+
+  // TC-08.10 — Negative: অচেনা username-এর cookie বানিয়ে ঢোকা যায় না
+  test('TC-08.10 | Negative: a session cookie with an unknown username is rejected', async ({ page, context }) => {
+    await context.addCookies([{ name: SESSION_COOKIE, value: 'intruder_user', url: 'https://www.saucedemo.com' }]);
+    await page.goto('/inventory.html');
+    await page.waitForURL('https://www.saucedemo.com/', { timeout: 5_000 });
+  });
+
+  // TC-08.11 — Defect check: password না দিয়ে শুধু cookie বসিয়ে login এড়ানো উচিত নয়
+  test('TC-08.11 | Defect check: a hand-made session cookie should not bypass the login', async ({ page, context }) => {
+    // Session-এর প্রমাণ শুধু username — কোনো token বা signature নেই
+    await context.addCookies([{ name: SESSION_COOKIE, value: USERS.standard.username, url: 'https://www.saucedemo.com' }]);
+    await page.goto('/inventory.html');
+    await page.waitForTimeout(2_000);
+    expect(page.url(), 'password ছাড়াই শুধু cookie দিয়ে inventory খুলে গেছে').not.toMatch(/inventory\.html/);
+  });
 });

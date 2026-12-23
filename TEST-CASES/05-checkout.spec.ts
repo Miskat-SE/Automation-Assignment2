@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { App, PRODUCTS, ALL_PRODUCT_NAMES, CHECKOUT, BOUNDARY, TAX_RATE, TOTAL_PRODUCTS } from '../src';
+import { App, PRODUCTS, ALL_PRODUCT_NAMES, CHECKOUT, BOUNDARY, TAX_RATE, TOTAL_PRODUCTS, ORDER_INFO } from '../src';
 
 /**
  * TC-05 | Checkout module — পুরো order flow.
@@ -198,5 +198,12 @@ test.describe('TC-05 | Checkout', () => {
     await page.goto('/checkout-complete.html');
     await expect(page).toHaveURL(/checkout-complete\.html/);
     await expect(app.checkoutComplete.completeHeader).toContainText('Thank you for your order');
+  });
+
+  // TC-05.20 — Positive: overview page-এ payment card আর shipping পদ্ধতি দেখায়
+  test('TC-05.20 | Positive: the overview shows the payment card and the shipping method', async () => {
+    await app.goToOverviewWith([PRODUCTS.backpack.name]);
+    await expect(app.checkoutOverview.paymentInfo).toHaveText(ORDER_INFO.payment);
+    await expect(app.checkoutOverview.shippingInfo).toHaveText(ORDER_INFO.shipping);
   });
 });

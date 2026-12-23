@@ -121,3 +121,35 @@ export const PROTECTED_ROUTES = [
   '/checkout-complete.html',
   '/inventory-item.html?id=4',
 ] as const;
+
+/** Checkout overview-এর static payment আর shipping তথ্য. */
+export const ORDER_INFO = {
+  payment: 'SauceCard #31337',
+  shipping: 'Free Pony Express Delivery!',
+} as const;
+
+/** Session cookie — SauceDemo login হলে এই cookie-তে username রাখে. */
+export const SESSION_COOKIE = 'session-username';
+
+/**
+ * Performance limit (millisecond) — non-functional test-এর pass/fail সীমা।
+ * Public internet site, তাই সীমাগুলো মাপা সময়ের চেয়ে অনেক উদার রাখা হয়েছে
+ * (standard login মাপা গেছে ~৮০ms, glitch login ~৫.১s)।
+ */
+export const PERF_LIMITS = {
+  /** Login page-এর DOMContentLoaded */
+  pageLoad: 3_000,
+  /** Login click থেকে Products page পর্যন্ত — সাধারণ user-এর জন্য */
+  login: 3_000,
+  /** Order flow-এর প্রতিটি page বদল */
+  navigation: 3_000,
+  /** performance_glitch_user-এর জন্য সহনীয় সর্বোচ্চ login সময় */
+  glitchLoginMax: 10_000,
+} as const;
+
+/** Responsive test-এর viewport — boundary (min), mobile, desktop. */
+export const VIEWPORTS = {
+  smallestPhone: { width: 320, height: 568 },
+  mobile: { width: 375, height: 667 },
+  desktop: { width: 1280, height: 720 },
+} as const;

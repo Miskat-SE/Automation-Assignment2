@@ -151,17 +151,6 @@ test.describe('TC-01 | Login', () => {
     // Session শেষ, তাই inventory আর দেখানো উচিত নয়
     await expect(page).not.toHaveURL(/inventory\.html/);
   });
-
-  // TC-01.20 — Boundary: performance_glitch_user ধীরে হলেও login হয়
-  test('TC-01.20 | Boundary: performance_glitch_user still signs in, only slower', async () => {
-    const started = Date.now();
-    await app.login.login(USERS.glitch.username, USERS.glitch.password);
-    await app.inventory.expectLoaded();
-    const elapsed = Date.now() - started;
-    // জানা আছে user-টি ইচ্ছে করেই ধীর — তবু ৩০ সেকেন্ডের মধ্যে শেষ হওয়া উচিত
-    expect(elapsed).toBeLessThan(30_000);
-    console.log(`performance_glitch_user login time: ${elapsed} ms`);
-  });
   // TC-01.21 — login page যে ৬টি username ঘোষণা করে, তালিকাটি হুবহু তাই
   test('TC-01.21 | Positive: the page lists exactly the six accepted usernames', async () => {
     const panel = (await app.login.credentialsPanel.innerText()).trim();
@@ -172,4 +161,17 @@ test.describe('TC-01 | Login', () => {
     expect(listed).toEqual([...ACCEPTED_USERNAMES]);
   });
 
+  // TC-01.24 — Keyboard: password field-এ Enter চাপলেই login হয় (button click লাগে না)
+  test('TC-01.24 | Positive: pressing Enter in the password field signs in', async () => {
+    await app.login.usernameInput.fill(USERS.standard.username);
+    await app.login.passwordInput.fill(USERS.standard.password);
+    await app.login.passwordInput.press('Enter');
+    await app.inventory.expectLoaded();
+  });
+
+  // TC-01.25 — Negative: খালি form-এ Enter চাপলেও validation error আসে
+  test('TC-01.25 | Negative: pressing Enter on an empty form shows the username error', async () => {
+    await app.login.passwordInput.press('Enter');
+    await app.login.expectErrorMessage('Username is required');
+  });
 });

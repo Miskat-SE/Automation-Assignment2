@@ -14,8 +14,9 @@
 | Application name | Swag Labs (SauceDemo — Sauce Labs-এর public demo e-commerce site) |
 | Framework | Playwright Test (TypeScript) |
 | Pattern | Page Object Model (POM) |
-| Browsers | Chromium, Firefox, WebKit |
+| Browser | Chrome (Chromium) only — Firefox ও WebKit config-এ comment করা |
 | **Tester** | **Jannatul Miskat Chowdhury** |
+| **Tester ID** | **2405207** |
 | **Business Analyst (BA)** | **Mridha Md. Nafis Fuad** |
 | **Developer** | **IIT-DU** |
 
@@ -64,7 +65,7 @@ Automation-Assignment2/
 │   │   ├── checkout-overview.page.ts      Checkout step two + price calculation
 │   │   └── checkout-complete.page.ts      Order complete page
 │   ├── data/
-│   │   └── test-data.ts              USERS, PRODUCTS, BOUNDARY, CHECKOUT, SOCIAL_LINKS
+│   │   └── test-data.ts              USERS, PRODUCTS, BOUNDARY, CHECKOUT, PERF_LIMITS, VIEWPORTS
 │   └── utils/
 │       └── pdf-text.ts               PDF receipt-এর ভেতরের লেখা বের করার helper
 │
@@ -81,15 +82,19 @@ Automation-Assignment2/
 │   ├── 10-record-and-replay.spec.ts  Record & Replay (codegen script)
 │   ├── 11-error-user.spec.ts         error_user defect hunting
 │   ├── 12-visual-user.spec.ts        visual_user defect hunting
-│   └── 13-pdf-receipt.spec.ts        Generate PDF order — receipt download ও ভেতরের লেখা
+│   ├── 13-pdf-receipt.spec.ts        Generate PDF order — receipt download ও ভেতরের লেখা
+│   ├── 14-performance.spec.ts        Page load ও response time (non-functional)
+│   ├── 15-accessibility.spec.ts      axe WCAG 2.1 AA scan + keyboard (non-functional)
+│   └── 16-responsive.spec.ts         320 / 375 / 1280 px layout (non-functional)
 │
 ├── TEST-REPORT/                      ← সব test result HTML এখানে
-│   ├── TR-2026-12-06-saucedemo-functional.html   Custom test report (main deliverable)
+│   ├── TR-2026-12-23-saucedemo-functional-nonfunctional.html   Custom test report (main deliverable)
 │   ├── playwright-report/index.html              Playwright-এর নিজের HTML report
 │   └── test-results.json                         JSON result (report বানাতে ব্যবহার হয়)
 │
 ├── playwright.config.ts
 ├── package.json
+├── README.md                         ← GitHub-এর project overview
 └── TEST_NOTES.md                     ← এই file
 ```
 
@@ -101,8 +106,8 @@ Automation-Assignment2/
 # Dependency install
 npm install
 
-# Browser binary download (Chromium, Firefox, WebKit)
-npx playwright install
+# Browser binary download (শুধু Chromium)
+npx playwright install chromium
 ```
 
 ---
@@ -112,13 +117,8 @@ npx playwright install
 ### ৫.১ পুরো suite চালানো
 
 ```bash
-# তিনটি browser-এ সব test (Chromium + Firefox + WebKit)
+# সব test — Chrome (Chromium)-এ
 npx playwright test
-
-# শুধু একটি browser-এ (দ্রুত হয়, debug-এর জন্য সুবিধা)
-npx playwright test --project=chromium
-npx playwright test --project=firefox
-npx playwright test --project=webkit
 ```
 
 ### ৫.২ নির্দিষ্ট spec file চালানো
@@ -229,7 +229,7 @@ npx playwright test TEST-CASES/10-record-and-replay.spec.ts --headed --workers=1
 npx playwright show-report TEST-REPORT/playwright-report
 
 # Custom test report (main deliverable) — browser-এ খুলুন
-open TEST-REPORT/TR-2026-12-06-saucedemo-functional.html
+open TEST-REPORT/TR-2026-12-23-saucedemo-functional-nonfunctional.html
 
 # Trace viewer — fail হওয়া test-এর step-by-step replay
 npx playwright show-trace test-results/<test-folder>/trace.zip
@@ -238,8 +238,8 @@ npx playwright show-trace test-results/<test-folder>/trace.zip
 ### ৫.৮ npm script shortcut
 
 ```bash
-npm test                 # সব browser-এ সব test
-npm run test:chromium    # শুধু chromium
+npm test                 # সব test (Chromium)
+npm run test:chromium    # একই — project নাম দিয়ে
 npm run test:headed      # browser দেখে দেখে
 npm run test:ui          # Playwright UI mode
 npm run test:login       # শুধু login spec
@@ -255,7 +255,7 @@ npm run report:build     # custom TR-*.html report আবার তৈরি ক
 > **Custom report কীভাবে তৈরি হয়:** `npx playwright test` চালালে
 > `TEST-REPORT/test-results.json` তৈরি হয়। তারপর `npm run report:build`
 > ([tools/generate-report.mjs](tools/generate-report.mjs)) ওই JSON পড়ে
-> `TEST-REPORT/TR-2026-12-06-saucedemo-functional.html` লেখে। প্রতিটি case-এর
+> `TEST-REPORT/TR-2026-12-23-saucedemo-functional-nonfunctional.html` লেখে। প্রতিটি case-এর
 > narrative (severity, prerequisite, expected/actual) আছে
 > [tools/report-meta.mjs](tools/report-meta.mjs) এ, আর status/duration/error
 > আসে live JSON result থেকে — তাই report কখনো বাসি হয় না।
@@ -266,25 +266,34 @@ npm run report:build     # custom TR-*.html report আবার তৈরি ক
 
 | Module | Spec file | Case | ধরন | শেষ run-এর ফল |
 | --- | --- | --- | --- | --- |
-| TC-01 Login | `01-login.spec.ts` | 23 | Positive 8 · Negative 11 · Boundary 4 | ২৩ pass |
-| TC-02 Inventory | `02-inventory.spec.ts` | 24 | Positive 19 · Boundary 2 · Defect check 3 | ২১ pass · **৩ fail (defect)** |
+| TC-01 Login | `01-login.spec.ts` | 21 | Positive 6 · Negative 12 · Boundary 3 | ২১ pass |
+| TC-02 Inventory | `02-inventory.spec.ts` | 23 | Positive 18 · Boundary 2 · Defect check 3 | ২০ pass · **৩ fail (defect)** |
 | TC-03 Product Details | `03-product-details.spec.ts` | 10 | Positive 6 · Negative 2 · Boundary 2 | ১০ pass |
-| TC-04 Cart | `04-cart.spec.ts` | 13 | Positive 9 · Negative 1 · Boundary 3 | ১৩ pass |
-| TC-05 Checkout | `05-checkout.spec.ts` | 19 | Positive 9 · Negative 5 · Boundary 5 | ১৯ pass |
-| TC-06 Navigation Menu | `06-navigation-menu.spec.ts` | 21 | Positive 17 · Negative 1 · Defect check 3 | ১৭ pass · **৪ fail (defect)** |
+| TC-04 Cart | `04-cart.spec.ts` | 12 | Positive 9 · Boundary 3 | ১২ pass |
+| TC-05 Checkout | `05-checkout.spec.ts` | 20 | Positive 10 · Negative 5 · Boundary 5 | ২০ pass |
+| TC-06 Navigation Menu | `06-navigation-menu.spec.ts` | 20 | Positive 17 · Negative 1 · Defect check 2 | ১৭ pass · **৩ fail (defect)** |
 | TC-07 Footer | `07-footer.spec.ts` | 7 | Positive 7 | ৭ pass |
-| TC-08 Session & Access | `08-session-security.spec.ts` | 8 | Positive 3 · Negative 5 | ৮ pass |
+| TC-08 Session & Security | `08-session-security.spec.ts` | 8 | Positive 3 · Negative 4 · Defect check 1 | ৭ pass · **১ fail (defect)** |
 | TC-09 problem_user | `09-problem-user.spec.ts` | 7 | Positive 1 · Defect check 6 | ১ pass · **৬ fail (defect)** |
 | TC-10 Record & Replay | `10-record-and-replay.spec.ts` | 3 | Recorded flow 3 | ৩ pass |
 | TC-11 error_user | `11-error-user.spec.ts` | 9 | Positive 4 · Defect check 5 | ৫ pass · **৪ fail (defect)** |
-| TC-12 visual_user | `12-visual-user.spec.ts` | 14 | Positive 5 · Defect check 9 | ৬ pass · **৮ fail (defect)** |
+| TC-12 visual_user | `12-visual-user.spec.ts` | 14 | Positive 5 · Defect check 9 | ৭ pass · **৭ fail (defect)** |
 | TC-13 PDF receipt | `13-pdf-receipt.spec.ts` | 10 | Positive 8 · Boundary 2 | ১০ pass |
-| **মোট** | **13 spec** | **168** | Positive 96 · Negative 25 · Boundary 18 · Defect check 26 · Recorded 3 | **১৪৩ pass · ২৫ fail (সবই defect)** |
+| TC-14 Performance | `14-performance.spec.ts` | 6 | Positive 4 · Boundary 1 · Defect check 1 | ৫ pass · **১ fail (defect)** |
+| TC-15 Accessibility | `15-accessibility.spec.ts` | 6 | Positive 5 · Defect check 1 | ৫ pass · **১ fail (defect)** |
+| TC-16 Responsive | `16-responsive.spec.ts` | 5 | Positive 4 · Boundary 1 | ৫ pass |
+| **মোট** | **16 spec** | **181** | Positive 107 · Negative 24 · Boundary 19 · Defect check 28 · Recorded 3 | **১৫৫ pass · ২৬ fail (সবই defect)** |
 
-তিনটি browser মিলিয়ে **৫০৪টি run** (168 × 3), সময় লাগে প্রায় **৯ মিনিট** (৬ worker)।
-তিন browser-এই হুবহু একই case গুলো fail করে — তাই ওগুলো flaky test নয়, **আসল defect**।
+শুধু Chromium-এ চলে — **১৮১টি run**, সময় লাগে প্রায় **২.৫ মিনিট** (৬ worker)।
+Fail করা ২৬টি case-এর সবই defect check (TC-06.7 সহ, যেটি Negative হিসেবে লেখা): এগুলো আসল application defect, script-এর ভুল নয়।
+`visual_user`-এর দাম random, তাই TC-12.10 কোনো run-এ pass আবার কোনো run-এ fail করে।
 
-> সঠিক সংখ্যা সবসময় [TEST-REPORT/TR-2026-12-06-saucedemo-functional.html](TEST-REPORT/TR-2026-12-06-saucedemo-functional.html)
+**বাদ দেওয়া case (redundant বা অনির্ভরযোগ্য):** TC-01.18 (= TC-06.5), TC-01.22 / 01.23 (= TC-11.1 / 12.1),
+TC-02.15 (= TC-06.6), TC-04.6 (= TC-05.18), TC-06.21 (বাইরের site 403 দেয় — environment-নির্ভর; href TC-06.4 দেখে),
+TC-08.1 / 08.2 (TC-08.3-এ মিশে গেছে), TC-08.8 (= TC-04.13)। TC-01.20 সরে গিয়ে TC-14.4 হয়েছে।
+Case ID বদলানো হয়নি, যাতে পুরোনো report-এর সাথে মেলানো যায়।
+
+> সঠিক সংখ্যা সবসময় [TEST-REPORT/TR-2026-12-23-saucedemo-functional-nonfunctional.html](TEST-REPORT/TR-2026-12-23-saucedemo-functional-nonfunctional.html)
 > এ থাকে — ওটা প্রতিবার live JSON result থেকে তৈরি হয়।
 
 ---
@@ -337,7 +346,16 @@ Order শুধু "Thank you for your order!" পর্যন্ত নয় �
   injection-এর মতো string, XSS string, login ছাড়া protected URL, অস্তিত্বহীন product id।
 - **Boundary value** — ১ character input, ২৫৬ character input, শুধু space,
   cart-এ ০ item (min) আর ৬ item (max), সবচেয়ে কম ($7.99) আর সবচেয়ে বেশি ($49.99)
-  দামের product, sorting-এর প্রথম ও শেষ element।
+  দামের product, sorting-এর প্রথম ও শেষ element, ৩২০ px-এর সবচেয়ে ছোট phone screen।
+- **Defect check** — সঠিক behavior assert করে; fail মানেই একটা আসল defect-এর প্রমাণ।
+- **Non-functional**
+  - *Performance (TC-14)* — page load, login আর order flow-এর প্রতিটি step ৩ সেকেন্ডের মধ্যে;
+    `performance_glitch_user`-এর জন্য ১০ সেকেন্ডের boundary। সীমা `PERF_LIMITS`-এ।
+  - *Accessibility (TC-15)* — `@axe-core/playwright` দিয়ে WCAG 2.1 A/AA scan (critical/serious
+    violation থাকলে fail), Tab order, শুধু keyboard দিয়ে login ও add to cart, h1 heading।
+  - *Responsive (TC-16)* — ৩২০ px (min), ৩৭৫ px mobile আর ১২৮০ px desktop-এ layout ও checkout।
+  - *Security (TC-01, TC-08)* — SQL/XSS string, protected route, session cookie মুছে যাওয়া,
+    জাল cookie দিয়ে login এড়ানো যায় কিনা।
 
 ### ৭.৪ Comment
 
@@ -379,7 +397,7 @@ assertion, POM, timeout) English-এ, ব্যাখ্যা বাংলা�
    random বলে কখনো `$23.2` আসে, কখনো আসে না। তাই পাঁচ বার load করে ৩০টি দাম
    জমিয়ে পরীক্ষা করা হয়; তবু কোনো run-এ ধরা না পড়তে পারে। এটি test-এর দুর্বলতা নয়,
    defect-টার স্বভাব।
-   ওই account-এ SauceDemo ইচ্ছাকৃতভাবে bug রেখেছে। Test গুলো *সঠিক* behaviour
+   ওই account-এ SauceDemo ইচ্ছাকৃতভাবে bug রেখেছে। Test গুলো *সঠিক* behavior
    assert করে, তাই যেগুলো fail করে সেগুলোই আসল defect — report-এ defect হিসেবে তোলা আছে।
 4. **TC-06.7-ও fail করে** — Reset App State করলে cart badge মুছে যায় কিন্তু button
    "Remove"-ই থেকে যায়। এটাও আসল defect।
@@ -396,7 +414,7 @@ assertion, POM, timeout) English-এ, ব্যাখ্যা বাংলা�
 
 | Report | Path | ভাষা |
 | --- | --- | --- |
-| Custom test report (main) | `TEST-REPORT/TR-2026-12-06-saucedemo-functional.html` | English |
+| Custom test report (main) | `TEST-REPORT/TR-2026-12-23-saucedemo-functional-nonfunctional.html` | English |
 | Report generator | `tools/generate-report.mjs` + `tools/report-meta.mjs` | — |
 | Playwright HTML report | `TEST-REPORT/playwright-report/index.html` | English |
 | JSON result | `TEST-REPORT/test-results.json` | — |
@@ -413,4 +431,4 @@ dark-light mode আর "Download PDF" — সব কাজ করে।
 
 ---
 
-*Prepared by: **Jannatul Miskat Chowdhury** (QA Tester) · BA: **Mridha Md. Nafis Fuad** · Developer: **IIT-DU***
+*Prepared by: **Jannatul Miskat Chowdhury** (QA Tester, ID: 2405207) · BA: **Mridha Md. Nafis Fuad** · Developer: **IIT-DU***

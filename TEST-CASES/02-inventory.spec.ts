@@ -187,7 +187,7 @@ test.describe('TC-02 | Inventory / Products', () => {
     await app.inventory.openMenu();
     await app.inventory.allItemsLink.click();
     await app.inventory.expectLoaded();
-    // Catalogue-এর দাম navigation-এ বদলানোর কথা নয়
+    // Catalog-এর দাম navigation-এ বদলানোর কথা নয়
     expect(await app.inventory.productPrices()).toEqual(before);
   });
 

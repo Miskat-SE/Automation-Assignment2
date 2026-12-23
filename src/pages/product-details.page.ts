@@ -51,7 +51,7 @@ export class ProductDetailsPage extends BasePage {
 
   /**
    * ভুল বা অনুপস্থিত id দিলে SauceDemo "ITEM NOT FOUND" placeholder দেখায়।
-   * Page crash করে না — এটাই negative case-এর expected behaviour.
+   * Page crash করে না — এটাই negative case-এর expected behavior.
    */
   async expectItemNotFound(): Promise<void> {
     await expect(this.name).toHaveText('ITEM NOT FOUND');

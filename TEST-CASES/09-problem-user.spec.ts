@@ -4,7 +4,7 @@ import { App, USERS, PRODUCTS, CHECKOUT } from '../src';
 /**
  * TC-09 | problem_user — defect hunting suite.
  * SauceDemo ইচ্ছাকৃতভাবে এই account-এ কিছু bug রেখেছে।
- * এই test গুলো সঠিক (expected) behaviour assert করে, তাই যেগুলো fail করে
+ * এই test গুলো সঠিক (expected) behavior assert করে, তাই যেগুলো fail করে
  * সেগুলোই আসল defect — report-এ defect হিসেবে তোলা হয়েছে।
  */
 test.describe('TC-09 | problem_user defect checks', () => {

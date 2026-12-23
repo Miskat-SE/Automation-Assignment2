@@ -32,8 +32,8 @@ test.describe('TC-12 | visual_user defect checks', () => {
     for (const product of Object.values(PRODUCTS)) expect(names).toContain(product.name);
   });
 
-  // TC-12.3 — প্রতিটি product-এর price catalogue-এর সাথে মেলা উচিত
-  test('TC-12.3 | Defect check: every price should match the catalogue', async () => {
+  // TC-12.3 — প্রতিটি product-এর price catalog-এর সাথে মেলা উচিত
+  test('TC-12.3 | Defect check: every price should match the catalog', async () => {
     const wrong: string[] = [];
     for (const product of Object.values(PRODUCTS)) {
       const shown = (await app.inventory.itemCard(product.name).locator('.inventory_item_price').innerText()).trim();
@@ -92,16 +92,16 @@ test.describe('TC-12 | visual_user defect checks', () => {
   });
 
   // TC-12.9 — cart page-এর দাম inventory page-এর দামের সাথে মিলতে হবে
-  test('TC-12.9 | Defect check: the cart price should match the catalogue price', async () => {
+  test('TC-12.9 | Defect check: the cart price should match the catalog price', async () => {
     const shownOnInventory = (await app.inventory.itemCard(PRODUCTS.backpack.name)
       .locator('.inventory_item_price').innerText()).trim();
     await app.inventory.addItemToCart(PRODUCTS.backpack.name);
     await app.inventory.openCart();
     await app.cart.expectItemCount(1);
     const shownInCart = (await app.cart.cartItems.first().locator('.inventory_item_price').innerText()).trim();
-    // দুই screen-এ একই দাম, আর সেটি catalogue-এর দামই হওয়া উচিত
+    // দুই screen-এ একই দাম, আর সেটি catalog-এর দামই হওয়া উচিত
     expect(shownInCart).toBe(shownOnInventory);
-    expect(shownInCart, 'catalogue price থেকে আলাদা').toBe(`$${PRODUCTS.backpack.price}`);
+    expect(shownInCart, 'catalog price থেকে আলাদা').toBe(`$${PRODUCTS.backpack.price}`);
   });
   // TC-12.10 — sidebar-এর All Items দিয়ে ফিরলে দাম বদলানো উচিত নয়
   test('TC-12.10 | Defect check: prices should not change when navigating with All Items', async () => {

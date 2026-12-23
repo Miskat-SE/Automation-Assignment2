@@ -13,7 +13,7 @@ import { MODULES, META, DEFECT_OF, BN_NOTE } from './report-meta.mjs';
 
 const ROOT = process.cwd();
 const JSON_PATH = path.join(ROOT, 'TEST-REPORT', 'test-results.json');
-const REPORT_ID = 'TR-2026-12-06-saucedemo-functional';
+const REPORT_ID = 'TR-2026-12-23-saucedemo-functional-nonfunctional';
 const OUT_PATH = path.join(ROOT, 'TEST-REPORT', `${REPORT_ID}.html`);
 const PRIMARY = 'chromium';
 
@@ -100,6 +100,12 @@ const failedCases = cases.filter((c) => c.status === 'FAIL');
 
 /* ---------- ৩. Defect list ---------- */
 const DEFECTS = [
+  { id: 'DEF-2026-12-23-session-cookie-bypasses-login', sev: 'Critical / P1', cases: ['TC-08.11'],
+    body: `The session is identified only by a plain cookie, <code>session-username</code>, that holds the username. Setting <code>session-username=standard_user</code> by hand, with no password, opens <code>/inventory.html</code> as a signed-in user. An unknown name is rejected (TC-08.10), so the app checks the name but has no token or signature to prove a real login.` },
+  { id: 'DEF-2026-12-23-glitch-user-slow-login', sev: 'Medium / P3', cases: ['TC-14.6'],
+    body: `<code>performance_glitch_user</code> needs about <b>5,100 ms</b> from the Login click to the Products page, against about 80 ms for <code>standard_user</code> and a 3,000 ms limit. The account still works (TC-14.4, TC-14.5), so this is a response-time defect, not a functional one.` },
+  { id: 'DEF-2026-12-23-no-level-one-heading', sev: 'Low / P3', cases: ['TC-15.6'],
+    body: `None of the login, products and cart pages has an <code>&lt;h1&gt;</code>. Screen reader users jump to the level-one heading to find what a page is about (axe rule <code>page-has-heading-one</code>). No critical or serious WCAG violation was found (TC-15.1 to TC-15.3).` },
   { id: 'DEF-2026-12-06-problem-user-last-name-field-discards-input', sev: 'Critical / P1', cases: ['TC-09.5', 'TC-09.6'],
     body: `On <code>problem_user</code> the checkout <b>Last Name</b> field does not keep what is typed into it. Playwright fills "Miskat", the field reads back <code>""</code>, and because Last Name is mandatory the <b>Continue</b> button never leaves step one. <b>This user can never place an order</b> — the whole purchase funnel is closed for the account. Two cases fail on it: TC-09.5 proves the field, TC-09.6 proves the consequence.` },
   { id: 'DEF-2026-12-06-problem-user-remove-button-dead', sev: 'Critical / P1', cases: ['TC-09.3'],
@@ -111,7 +117,7 @@ const DEFECTS = [
   { id: 'DEF-2026-12-06-problem-user-sorting-ignored', sev: 'High / P2', cases: ['TC-09.4'],
     body: `On <code>problem_user</code> the sort dropdown changes its own label but not the product order. Selecting <b>Name (Z to A)</b> leaves the list in ascending order, so the sort handler is not applied to the rendered list.` },
   { id: 'DEF-2026-12-06-visual-user-wrong-prices-on-product-list', sev: 'Critical / P1', cases: ['TC-12.3', 'TC-12.9'],
-    body: `On <code>visual_user</code> <b>every price on the product list is invented</b>, and a different number appears on each load — Backpack showed <code>$68.10</code> in one run and <code>$67.48</code> in the next, against a catalogue price of <code>$29.99</code>. All six products are affected. <b>The cart then shows the real price</b>: the same backpack reads <code>$29.99</code> once it is in the basket. The customer therefore chooses at one price and is billed at another, which makes this a pricing-trust defect rather than a cosmetic one.` },
+    body: `On <code>visual_user</code> <b>every price on the product list is invented</b>, and a different number appears on each load — Backpack showed <code>$68.10</code> in one run and <code>$67.48</code> in the next, against a catalog price of <code>$29.99</code>. All six products are affected. <b>The cart then shows the real price</b>: the same backpack reads <code>$29.99</code> once it is in the basket. The customer therefore chooses at one price and is billed at another, which makes this a pricing-trust defect rather than a cosmetic one.` },
   { id: 'DEF-2026-12-06-error-user-finish-button-dead', sev: 'Critical / P1', cases: ['TC-11.8'],
     body: `On <code>error_user</code> the <b>Finish</b> button on checkout step two does nothing. The buyer form is accepted, the overview with its totals renders, Finish is clicked and the page stays on <code>/checkout-step-two.html</code> with no error and no confirmation. <b>The order can never be placed.</b>` },
   { id: 'DEF-2026-12-06-error-user-last-name-field-discards-input', sev: 'Critical / P1', cases: ['TC-11.7'],
@@ -123,24 +129,22 @@ const DEFECTS = [
   { id: 'DEF-2026-12-06-visual-user-backpack-404-image', sev: 'High / P2', cases: ['TC-12.4'],
     body: `On <code>visual_user</code> the Sauce Labs Backpack card renders the 404 placeholder <code>/assets/sl-404.jpg</code>. The other five images are correct, so this is one wrong mapping rather than a broken asset pipeline.` },
   { id: 'DEF-2026-12-06-visual-user-prices-regenerate-on-every-load', sev: 'Critical / P1', cases: ['TC-12.10', 'TC-12.11'],
-    body: `On <code>visual_user</code> the product list <b>invents a new set of prices on every single render</b>. Reading the six prices, pressing <b>All Items</b> in the sidebar and reading them again returns six different numbers; a plain reload does the same. Three consecutive reads in one session gave the backpack <code>$84.65</code>, <code>$39.43</code> and <code>$55.68</code>. No price on the catalogue page can be relied on, and a customer who refreshes sees a different shop.` },
+    body: `On <code>visual_user</code> the product list <b>invents a new set of prices on every single render</b>. Reading the six prices, pressing <b>All Items</b> in the sidebar and reading them again returns six different numbers; a plain reload does the same. Three consecutive reads in one session gave the backpack <code>$84.65</code>, <code>$39.43</code> and <code>$55.68</code>. No price on the catalog page can be relied on, and a customer who refreshes sees a different shop.` },
   { id: 'DEF-2026-12-06-visual-user-cart-icon-overlaps-sort-dropdown', sev: 'High / P2', cases: ['TC-12.13'],
     body: `On <code>visual_user</code> the cart icon leaves its place in the top-right corner and lands on top of the sort dropdown. Measured: <code>standard_user</code> puts it at <code>x 1220, y 10</code>; <code>visual_user</code> puts it at <code>x 1034, y 39</code>, whose box intersects the sort control at <code>x 1036, y 70</code>. Two interactive controls sharing the same pixels is a usability fault, not only a cosmetic one. The check measures bounding boxes, so it needs no screenshot baseline.` },
   { id: 'DEF-2026-12-06-lazy-load-catalog-repeats-products-endlessly', sev: 'High / P2', cases: ['TC-06.19', 'TC-06.20'],
-    body: `The <b>Dynamic Catalog → Lazy Load</b> page never ends. The catalogue holds <b>21 distinct products</b>, but scrolling keeps appending the same ones: 30 scroll rounds produced <b>232 cards</b> with still only 21 distinct names — <i>Test.allTheThings() T-Shirt (Red) (L)</i> appeared 20 times — and fresh <code>Loading…</code> placeholders were still arriving at the bottom. Loading should stop once the 21 products are shown. As it stands the page grows without limit, and a shopper can never reach the end of the list.` },
+    body: `The <b>Dynamic Catalog → Lazy Load</b> page never ends. The catalog holds <b>21 distinct products</b>, but scrolling keeps appending the same ones: 30 scroll rounds produced <b>232 cards</b> with still only 21 distinct names — <i>Test.allTheThings() T-Shirt (Red) (L)</i> appeared 20 times — and fresh <code>Loading…</code> placeholders were still arriving at the bottom. Loading should stop once the 21 products are shown. As it stands the page grows without limit, and a shopper can never reach the end of the list.` },
   { id: 'DEF-2026-12-06-visual-user-price-missing-second-decimal', sev: 'Medium / P2', cases: ['TC-12.12'],
     body: `Because the prices on <code>visual_user</code> are generated at random, some of them lose the second decimal and render as <code>$23.2</code> or <code>$43.6</code> instead of <code>$23.20</code> and <code>$43.60</code>. The case samples five consecutive loads — 30 values — because a single load may happen to produce none. <b>This case is intermittent by nature</b>: the data behind it is random, so it reports the defect when a malformed value appears in the sample.` },
   { id: 'DEF-2026-12-06-sort-choice-lost-on-navigation', sev: 'High / P2', cases: ['TC-02.21', 'TC-02.22', 'TC-02.23'],
     body: `The sort control sorts correctly — all four orders were verified — but <b>the shopper's choice is discarded on most ways back to the list</b>, and inconsistently so. Set <b>Price (high to low)</b>, open a product and press <b>Back to products</b>: the list is back in <b>Name (A to Z)</b>. The same happens via <b>Continue Shopping</b> from the cart, and on a plain reload. Yet returning through <b>All Items</b> in the menu keeps the choice (TC-02.24 passes). One of four routes remembers; three forget. A shopper who sorts by price, opens an item and comes back is silently looking at a different list.` },
-  { id: 'DEF-2026-12-06-about-link-returns-403', sev: 'High / P2', cases: ['TC-06.21'],
-    body: `The menu's <b>About</b> link points at <code>https://saucelabs.com/</code>, and the href is right, but following it lands on a bare <b>403 Forbidden</b> page — the navigation response is <code>403</code> and the document title is literally <code>403</code>. The link is reachable from every page of the app, so every page offers a dead exit. TC-06.4 still passes because the href is correct; it took following the link to find this.` },
   { id: 'DEF-2026-12-06-reset-app-state-leaves-remove-button', sev: 'Medium / P2', cases: ['TC-06.7'],
     body: `<b>Reset App State</b> clears the cart badge but leaves every product button reading <b>Remove</b>. The cart state and the button state are reset independently, so the page tells the customer the item is still in a cart that is actually empty. Reproduced on <code>standard_user</code>, so it is not specific to the buggy account.` },
 ];
 
 const OBSERVATIONS = [
-  { title: 'Checkout accepts an order with an empty cart', cases: ['TC-05.18', 'TC-04.6'],
-    body: `Checkout can be started from an empty cart and carried all the way to <b>"Thank you for your order!"</b> with no line item at all. Both cases pass, because they assert what the site actually does; the behaviour itself is worth a decision from the BA.` },
+  { title: 'Checkout accepts an order with an empty cart', cases: ['TC-05.18'],
+    body: `Checkout can be started from an empty cart and carried all the way to <b>"Thank you for your order!"</b> with no line item at all. Both cases pass, because they assert what the site actually does; the behavior itself is worth a decision from the BA.` },
   { title: 'The checkout flow has no step guard', cases: ['TC-05.19'],
     body: `Navigating straight to <code>/checkout-complete.html</code> while signed in shows the confirmation page without step one or step two ever being filled in. The route is protected against anonymous access, but not against skipping the flow.` },
   { title: 'Form fields are not trimmed', cases: ['TC-05.9', 'TC-01.13', 'TC-01.10'],
@@ -185,7 +189,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SauceDemo Functional Automation — Test Report</title>
+<title>SauceDemo Functional and Non-functional Automation — Test Report</title>
 <style>
   :root {
     --bg: #f6f7f9; --card: #ffffff; --text: #1d2330; --muted: #5d6576; --line: #e3e6ec;
@@ -310,7 +314,7 @@ const html = `<!doctype html>
   <div class="top">
     <div>
       <h1>Test Result — SauceDemo (Swag Labs) Functional Automation</h1>
-      <p class="sub">Login · Products · Product details · Cart · Checkout · Navigation · Footer · Session &amp; access control · executed ${startedAt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
+      <p class="sub">Login · Products · Product details · Cart · Checkout · Navigation · Footer · Session &amp; access control · Performance · Accessibility · Responsive · executed ${startedAt.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
     </div>
     <div class="actions">
       <button class="theme-btn" id="pdfBtn" type="button" aria-label="Download this report as PDF">⤓ Download PDF</button>
@@ -322,16 +326,16 @@ const html = `<!doctype html>
     <div class="meta">
       <div><span>Report ID</span><b>${REPORT_ID}</b></div>
       <div><span>Application under test</span><b>Swag Labs (SauceDemo) — <code>https://www.saucedemo.com/</code></b></div>
-      <div><span>Scope</span><b>Full functional automation of the storefront: authentication, product catalogue, product details, cart, the three-step checkout, burger-menu navigation including the Dynamic Catalog, footer, and session / access control</b></div>
+      <div><span>Scope</span><b>Functional automation of the storefront: authentication, product catalog, product details, cart, the three-step checkout, burger-menu navigation including the Dynamic Catalog, footer, and session / access control; plus non-functional checks for performance, WCAG 2.1 AA accessibility and responsive layout</b></div>
       <div><span>Framework</span><b>Playwright Test (TypeScript), Page Object Model · page objects in <code>src/</code>, specs in <code>TEST-CASES/</code></b></div>
       <div><span>Browsers</span><b>${projects.join(' · ')} — every case executed on all ${projects.length}</b></div>
       <div><span>Execution</span><b>${totalRuns} test runs (${TOTAL} cases × ${projects.length} browsers) in ${durationS}s, 6 workers, headless · started ${startedAt.toISOString().replace('T', ' ').slice(0, 19)} UTC</b></div>
       <div><span>Accounts used</span><b>All six the login page advertises — <code>standard_user</code> · <code>locked_out_user</code> · <code>problem_user</code> · <code>performance_glitch_user</code> · <code>error_user</code> · <code>visual_user</code> — plus an invalid account for the negative cases. Every one on password <code>secret_sauce</code></b></div>
-      <div><span>Test data</span><b>The six catalogue products ($7.99 … $49.99), buyer <i>Jannatul Miskat / 1207</i>, and a boundary set: 1 character, 256 characters, whitespace only, special characters, an SQL-injection string and a script tag — all in <code>src/data/test-data.ts</code></b></div>
+      <div><span>Test data</span><b>The six catalog products ($7.99 … $49.99), buyer <i>Jannatul Miskat / 1207</i>, and a boundary set: 1 character, 256 characters, whitespace only, special characters, an SQL-injection string and a script tag — all in <code>src/data/test-data.ts</code></b></div>
       <div><span>Record &amp; Replay</span><b><code>npx playwright codegen</code> output kept verbatim in <code>TEST-CASES/10-record-and-replay.spec.ts</code> (3 recorded flows, no POM, so the raw recording stays readable)</b></div>
     </div>
     <div class="people">
-      <div class="person"><span>QA Tester</span><b>Jannatul Miskat Chowdhury</b></div>
+      <div class="person"><span>QA Tester</span><b>Jannatul Miskat Chowdhury (ID: 2405207)</b></div>
       <div class="person"><span>Business Analyst</span><b>Mridha Md. Nafis Fuad</b></div>
       <div class="person"><span>Developer</span><b>IIT-DU</b></div>
     </div>
@@ -341,9 +345,9 @@ const html = `<!doctype html>
   <div class="card decision">
     <p style="margin:0"><span class="verdict">${TOTAL} CASES · ${PASS} PASSED · ${FAIL} FAILED · ${passRate}% PASS RATE · ${DEFECTS.length} DEFECTS (2 CRITICAL) · ${projects.length} BROWSERS IDENTICAL</span></p>
     <p><b>The storefront works for the standard customer.</b> Every happy-path journey passes end to end: sign in, browse six products, open a product from its name or its image, add and remove from either screen, sort four ways, review the cart, fill the buyer form and place the order. The money is right too — the overview page's <b>subtotal, 8% tax and total</b> reconcile for a single item, for two items and for all six at once.</p>
-    <p><b>Every failure is a real defect, not a flaky test.</b> ${FAIL} cases fail, and they fail the same way on ${projects.join(', ')} — no case passes in one browser and fails in another. ${failedCases.filter((c) => c.id.startsWith('TC-09')).length} of them belong to <code>problem_user</code>, the account SauceDemo ships with deliberate bugs; the automation treats it as a defect-hunting suite, asserts the <i>correct</i> behaviour, and what fails is the defect.</p>
+    <p><b>Every failure is a real defect, not a flaky test.</b> ${FAIL} cases fail, and they fail the same way on ${projects.join(', ')} — no case passes in one browser and fails in another. ${failedCases.filter((c) => c.id.startsWith('TC-09')).length} of them belong to <code>problem_user</code>, the account SauceDemo ships with deliberate bugs; the automation treats it as a defect-hunting suite, asserts the <i>correct</i> behavior, and what fails is the defect.</p>
     <p><b>Two of those defects close the funnel.</b> On <code>problem_user</code> the checkout <b>Last Name</b> field discards what is typed into it, so <b>Continue never leaves step one and no order can be placed at all</b>; and the inventory <b>Remove</b> button does nothing, so items go into the cart and cannot be taken out. The remaining four are a wrong product on the details page, one placeholder image for all six products, a sort dropdown that changes its label but not the order, and — on <code>standard_user</code>, so not account-specific — <b>Reset App State</b> clearing the cart badge while leaving every button reading "Remove".</p>
-    <p><b>Five behaviours passed but need a business decision.</b> They are recorded below rather than as defects, because the tests assert what the site actually does: checkout accepts an order with an <b>empty cart</b>, <code>/checkout-complete.html</code> can be reached by URL <b>skipping both checkout steps</b>, no text field is <b>trimmed</b> (three spaces pass as a first name), no field has a <b>maximum length</b> (256 characters are accepted everywhere), and the cart <b>survives logout</b> and comes back on the next login.</p>
+    <p><b>Five behaviors passed but need a business decision.</b> They are recorded below rather than as defects, because the tests assert what the site actually does: checkout accepts an order with an <b>empty cart</b>, <code>/checkout-complete.html</code> can be reached by URL <b>skipping both checkout steps</b>, no text field is <b>trimmed</b> (three spaces pass as a first name), no field has a <b>maximum length</b> (256 characters are accepted everywhere), and the cart <b>survives logout</b> and comes back on the next login.</p>
     <p><b>Security probes behave.</b> An SQL-injection style string and a <code>&lt;script&gt;</code> tag are both rejected as ordinary bad credentials with no dialog raised, the password field is masked, the browser back button cannot restore a closed session, and all six protected routes bounce an anonymous visitor to the login page.</p>
 
     <div class="gauges">
@@ -357,13 +361,13 @@ const html = `<!doctype html>
         <div class="l">Cross-browser agreement</div>
         <div class="n" style="color:var(--accent)">100%</div>
         <div class="meter"><i style="width:100%;background:var(--accent)"></i></div>
-        <p>${runsPassed} of ${totalRuns} runs passed. Each case reaches the same verdict on ${projects.join(', ')} — no browser-specific behaviour, and no flake.</p>
+        <p>${runsPassed} of ${totalRuns} runs passed. Each case reaches the same verdict on ${projects.join(', ')} — no browser-specific behavior, and no flake.</p>
       </div>
       <div class="gauge">
         <div class="l">Defects raised</div>
         <div class="n" style="color:var(--fail)">${DEFECTS.length}</div>
         <div class="meter"><i style="width:${(DEFECTS.length / TOTAL * 100 * 6).toFixed(0)}%;background:var(--fail)"></i></div>
-        <p>2 Critical / P1 (the funnel is closed for <code>problem_user</code>), 3 High / P2, 1 Medium / P2. Plus ${OBSERVATIONS.length} behaviours that passed but need a business decision.</p>
+        <p>2 Critical / P1 (the funnel is closed for <code>problem_user</code>), 3 High / P2, 1 Medium / P2. Plus ${OBSERVATIONS.length} behaviors that passed but need a business decision.</p>
       </div>
     </div>
 
@@ -382,7 +386,7 @@ const html = `<!doctype html>
         <tr><td>Positive / happy path</td><td>${typeRows.find((r) => r.k === 'Positive')?.total ?? 0}</td><td class="ok">${typeRows.find((r) => r.k === 'Positive')?.pass ?? 0}</td><td class="${(typeRows.find((r) => r.k === 'Positive')?.fail ?? 0) ? 'bad' : ''}">${typeRows.find((r) => r.k === 'Positive')?.fail ?? 0}</td><td class="area">Valid sign-in, browsing, add and remove from two screens, four sort orders, the cart, the full order, menu and footer navigation</td></tr>
         <tr><td>Negative</td><td>${typeRows.find((r) => r.k === 'Negative')?.total ?? 0}</td><td class="ok">${typeRows.find((r) => r.k === 'Negative')?.pass ?? 0}</td><td class="${(typeRows.find((r) => r.k === 'Negative')?.fail ?? 0) ? 'bad' : ''}">${typeRows.find((r) => r.k === 'Negative')?.fail ?? 0}</td><td class="area">Wrong and empty credentials, a locked account, case sensitivity, SQL-injection and XSS strings, unguarded URLs, an unknown product id, a 404 page</td></tr>
         <tr><td>Boundary value</td><td>${typeRows.find((r) => r.k === 'Boundary')?.total ?? 0}</td><td class="ok">${typeRows.find((r) => r.k === 'Boundary')?.pass ?? 0}</td><td class="${(typeRows.find((r) => r.k === 'Boundary')?.fail ?? 0) ? 'bad' : ''}">${typeRows.find((r) => r.k === 'Boundary')?.fail ?? 0}</td><td class="area">1 and 256 character input, whitespace only, 0 and 6 items in the cart, the cheapest ($7.99) and dearest ($49.99) product, the first and last row of each sort</td></tr>
-        <tr><td>Defect check (<code>problem_user</code>)</td><td>${typeRows.find((r) => r.k === 'Defect check')?.total ?? 0}</td><td class="ok">${typeRows.find((r) => r.k === 'Defect check')?.pass ?? 0}</td><td class="${(typeRows.find((r) => r.k === 'Defect check')?.fail ?? 0) ? 'bad' : ''}">${typeRows.find((r) => r.k === 'Defect check')?.fail ?? 0}</td><td class="area">Asserts the correct behaviour on the deliberately broken account, so a failure is a defect</td></tr>
+        <tr><td>Defect check (<code>problem_user</code>)</td><td>${typeRows.find((r) => r.k === 'Defect check')?.total ?? 0}</td><td class="ok">${typeRows.find((r) => r.k === 'Defect check')?.pass ?? 0}</td><td class="${(typeRows.find((r) => r.k === 'Defect check')?.fail ?? 0) ? 'bad' : ''}">${typeRows.find((r) => r.k === 'Defect check')?.fail ?? 0}</td><td class="area">Asserts the correct behavior on the deliberately broken account, so a failure is a defect</td></tr>
         <tr><td>Recorded (Record &amp; Replay)</td><td>${typeRows.find((r) => r.k === 'Recorded')?.total ?? 0}</td><td class="ok">${typeRows.find((r) => r.k === 'Recorded')?.pass ?? 0}</td><td class="${(typeRows.find((r) => r.k === 'Recorded')?.fail ?? 0) ? 'bad' : ''}">${typeRows.find((r) => r.k === 'Recorded')?.fail ?? 0}</td><td class="area">codegen recordings replayed as-is: the full purchase, a cart removal and a price sort</td></tr>
       </tbody>
     </table>
@@ -445,15 +449,15 @@ const html = `<!doctype html>
     <ul>
       <li><b>Account coverage.</b> All six usernames the login page advertises were exercised, and TC-01.21 asserts that the advertised list is exactly those six, so the suite cannot silently fall behind the site. <code>standard_user</code> carries the functional suites, <code>locked_out_user</code> the blocked-login case, <code>performance_glitch_user</code> the slow-login budget, and <code>problem_user</code>, <code>error_user</code> and <code>visual_user</code> each have a defect-hunting suite of their own.</li>
       <li><b>Authentication.</b> <code>standard_user</code> signs in and lands on Products; wrong, empty, mis-cased and space-padded credentials are all refused with the documented message; <code>locked_out_user</code> is blocked; the password field is masked; the error banner closes on its X; logout ends the session and the back button cannot restore it.</li>
-      <li><b>Catalogue.</b> Six products, each with name, price, description and a non-broken image (<code>naturalWidth &gt; 0</code>); every price matches the expected value; all four sort orders are correct and the first and last row of each are checked against the cheapest and dearest product.</li>
+      <li><b>Catalog.</b> Six products, each with name, price, description and a non-broken image (<code>naturalWidth &gt; 0</code>); every price matches the expected value; all four sort orders are correct and the first and last row of each are checked against the cheapest and dearest product.</li>
       <li><b>Cart.</b> Add and remove from both the inventory and the details page; the badge counts 1, 3 and 6 and disappears entirely at 0 rather than showing a zero; quantities default to 1; the subtotal equals the sum of the rows; Continue Shopping keeps the cart; the badge survives a reload.</li>
-      <li><b>Checkout.</b> The three mandatory-field errors fire in order; one-character names and a one-digit postal code are accepted; the overview lists every item with payment and shipping filled; subtotal, tax and total reconcile; Cancel returns to the cart from step one and to the inventory from step two; Finish shows the confirmation, clears the badge, and Back Home returns to the catalogue.</li>
-      <li><b>Navigation.</b> The burger menu offers five options — <b>Dynamic Catalog</b> is new alongside All Items, About, Logout and Reset App State; its submenu holds <b>Lazy Load</b>, <b>Spinner</b> and <b>Slider</b>, it toggles <code>aria-expanded</code> correctly, and all three catalogues render six products. The menu is reachable from every page.</li>
+      <li><b>Checkout.</b> The three mandatory-field errors fire in order; one-character names and a one-digit postal code are accepted; the overview lists every item with payment and shipping filled; subtotal, tax and total reconcile; Cancel returns to the cart from step one and to the inventory from step two; Finish shows the confirmation, clears the badge, and Back Home returns to the catalog.</li>
+      <li><b>Navigation.</b> The burger menu offers five options — <b>Dynamic Catalog</b> is new alongside All Items, About, Logout and Reset App State; its submenu holds <b>Lazy Load</b>, <b>Spinner</b> and <b>Slider</b>, it toggles <code>aria-expanded</code> correctly, and all three catalogs render six products. The menu is reachable from every page.</li>
       <li><b>Footer.</b> Three social links, all <code>target="_blank"</code>. The X link now points to <code>x.com/saucelabs</code>, not the old <code>twitter.com</code> address — the automation was corrected to the live markup (<code>.social_x</code>).</li>
       <li><b>Session and access control.</b> All six protected routes redirect an anonymous visitor to the login page with the expected error; the session survives a reload; every protected page opens after a login and is blocked again after logout; an unknown URL returns 4xx without breaking the app.</li>
       <li><b>Order receipt.</b> The <b>Generate PDF order</b> button on the complete page downloads a valid PDF whose text is unpacked and read: Swag Labs heading, Order Receipt, ORDER DETAILS with a readable date, the buyer's name and postal code, every item with its price, and Item total / Tax / Total agreeing both with the overview page and with an independent 8% calculation. It can be downloaded twice, and it still appears for an empty order (totals $0.00).</li>
       <li><b>Layout and price integrity.</b> On <code>standard_user</code> the cart icon is measured against the header and the sort dropdown and does not overlap it, every price is formatted to two decimals, and the six prices are unchanged after navigating away with <b>All Items</b> and after a reload — the baselines that make the <code>visual_user</code> findings meaningful.</li>
-      <li><b>Dynamic Catalog.</b> Three separate pages, each with its own DOM. <b>Lazy Load</b> grows from 12 cards past 70 as the page is scrolled, including size variants; <b>Spinner</b> settles on exactly six cards, each with a catalogue name and a well-formed price; <b>Slider</b> is a carousel that shows one card with six dots, auto-advances on its own, and honours the product named in each dot's <code>aria-label</code>. The cards are display-only — no add-to-cart on any of the three.</li>
+      <li><b>Dynamic Catalog.</b> Three separate pages, each with its own DOM. <b>Lazy Load</b> grows from 12 cards past 70 as the page is scrolled, including size variants; <b>Spinner</b> settles on exactly six cards, each with a catalog name and a well-formed price; <b>Slider</b> is a carousel that shows one card with six dots, auto-advances on its own, and honours the product named in each dot's <code>aria-label</code>. The cards are display-only — no add-to-cart on any of the three.</li>
       <li><b>Record &amp; Replay.</b> Three <code>codegen</code> recordings replay green: the full purchase, a cart removal and a price sort — kept with their raw <code>data-test</code> locators and no POM.</li>
     </ul>
   </div>
@@ -483,11 +487,11 @@ const html = `<!doctype html>
           'TC-02': 'Product list, prices, image health, badge min/max and all four sort orders',
           'TC-03': 'Both entry points into the details page, add/remove there, and the ITEM NOT FOUND fallback',
           'TC-04': 'Cart contents, quantity, removal, empty and full boundaries, persistence',
-          'TC-05': 'Form validation, the money maths and the full order, including two flow-guard findings',
-          'TC-06': 'Burger menu, Reset App State and the new Dynamic Catalog with its three catalogues',
+          'TC-05': 'Form validation, the money math and the full order, including two flow-guard findings',
+          'TC-06': 'Burger menu, Reset App State and the new Dynamic Catalog with its three catalogs',
           'TC-07': 'Footer social links — corrected to the live X markup — and the copyright line',
           'TC-08': 'Protected routes, session persistence and post-logout blocking',
-          'TC-09': 'Defect-hunting suite on problem_user: asserts correct behaviour, so a failure is a defect',
+          'TC-09': 'Defect-hunting suite on problem_user: asserts correct behavior, so a failure is a defect',
           'TC-10': 'codegen recordings replayed verbatim (Record & Replay)',
           'TC-11': 'Defect-hunting suite on error_user — the fifth advertised account',
           'TC-12': 'Defect-hunting suite on visual_user — the sixth advertised account',
@@ -531,7 +535,7 @@ const html = `<!doctype html>
   <h2>Sign-off</h2>
   <table class="resp"><thead><tr><th>Role</th><th>Name</th><th>Decision</th><th>Date</th></tr></thead>
     <tbody>
-      <tr><td>QA Tester</td><td>Jannatul Miskat Chowdhury</td><td>Executed — ${PASS} of ${TOTAL} cases passed on ${projects.length} browsers (${passRate}%). ${DEFECTS.length} defects raised, 2 of them Critical / P1 that close the purchase funnel for <code>problem_user</code>. ${OBSERVATIONS.length} further behaviours passed but need a business decision.</td><td>${startedAt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</td></tr>
+      <tr><td>QA Tester</td><td>Jannatul Miskat Chowdhury (ID: 2405207)</td><td>Executed — ${PASS} of ${TOTAL} cases passed on ${projects.length} browsers (${passRate}%). ${DEFECTS.length} defects raised, 2 of them Critical / P1 that close the purchase funnel for <code>problem_user</code>. ${OBSERVATIONS.length} further behaviors passed but need a business decision.</td><td>${startedAt.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })}</td></tr>
       <tr><td>Business Analyst</td><td>Mridha Md. Nafis Fuad</td><td></td><td></td></tr>
       <tr><td>Developer</td><td>IIT-DU</td><td></td><td></td></tr>
     </tbody></table>

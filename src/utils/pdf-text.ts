@@ -67,6 +67,6 @@ export function extractPdfText(buffer: Buffer): string {
  * Receipt-এর text থেকে স্পেসগুলো স্বাভাবিক করে দেয়, যাতে
  * "$ | 29.99" এর মতো আলাদা টুকরো "$29.99" হিসেবে খুঁজে পাওয়া যায়।
  */
-export function normalisePdfText(text: string): string {
+export function normalizePdfText(text: string): string {
   return text.replace(/\$\s+/g, '$').replace(/\s+/g, ' ').trim();
 }

@@ -53,7 +53,7 @@ export const ALL_PRODUCT_NAMES = Object.values(PRODUCTS).map((p) => p.name);
 /** Product মোট কতটি — count assertion-এর expected value. */
 export const TOTAL_PRODUCTS = ALL_PRODUCT_NAMES.length;
 
-/** SauceDemo-এর tax rate ৮% — checkout overview-এর maths verify করতে লাগে। */
+/** SauceDemo-এর tax rate ৮% — checkout overview-এর math verify করতে লাগে। */
 export const TAX_RATE = 0.08;
 
 /** Checkout form-এর valid data. */
@@ -77,7 +77,7 @@ export const BOUNDARY = {
   longString: 'A'.repeat(256),
   /** শুধু space — দেখতে filled, আসলে খালি */
   whitespace: '   ',
-  /** Special character — input sanitisation check */
+  /** Special character — input sanitization check */
   specialChars: "!@#$%^&*()_+-=[]{}|;':\",./<>?",
   /** SQL injection-এর মতো string — security oriented negative test */
   sqlLike: "' OR '1'='1",

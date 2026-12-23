@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { App, PRODUCTS, CHECKOUT, TAX_RATE, isPdf, extractPdfText, normalisePdfText } from '../src';
+import { App, PRODUCTS, CHECKOUT, TAX_RATE, isPdf, extractPdfText, normalizePdfText } from '../src';
 
 /**
  * TC-13 | Order receipt (Generate PDF order)
@@ -47,7 +47,7 @@ test.describe('TC-13 | Order receipt PDF', () => {
     await app.goToOverviewWith([PRODUCTS.backpack.name]);
     await app.checkoutOverview.finish();
     const { buffer } = await app.checkoutComplete.downloadOrderPdf();
-    const text = normalisePdfText(extractPdfText(buffer));
+    const text = normalizePdfText(extractPdfText(buffer));
     expect(text).toContain('Swag Labs');
     expect(text).toContain('Order Receipt');
     // Checkout form-এ যা দেওয়া হয়েছিল, receipt-এ হুবহু তাই থাকা উচিত
@@ -61,7 +61,7 @@ test.describe('TC-13 | Order receipt PDF', () => {
     await app.goToOverviewWith(ordered.map((p) => p.name));
     await app.checkoutOverview.finish();
     const { buffer } = await app.checkoutComplete.downloadOrderPdf();
-    const text = normalisePdfText(extractPdfText(buffer));
+    const text = normalizePdfText(extractPdfText(buffer));
     for (const product of ordered) {
       expect(text, `${product.name} receipt-এ নেই`).toContain(product.name);
       expect(text, `${product.name}-এর দাম receipt-এ নেই`).toContain(`$${product.price}`);
@@ -77,7 +77,7 @@ test.describe('TC-13 | Order receipt PDF', () => {
     const total = await app.checkoutOverview.total();
     await app.checkoutOverview.finish();
     const { buffer } = await app.checkoutComplete.downloadOrderPdf();
-    const text = normalisePdfText(extractPdfText(buffer));
+    const text = normalizePdfText(extractPdfText(buffer));
     expect(text).toContain('Item total');
     expect(text).toContain(`$${subtotal.toFixed(2)}`);
     expect(text).toContain('Tax');
@@ -87,12 +87,12 @@ test.describe('TC-13 | Order receipt PDF', () => {
   });
 
   // TC-13.6 — receipt-এর নিজের হিসাবও সঠিক: subtotal + ৮% tax = total
-  test('TC-13.6 | Positive: the receipt maths is internally correct', async () => {
+  test('TC-13.6 | Positive: the receipt math is internally correct', async () => {
     const ordered = [PRODUCTS.fleeceJacket, PRODUCTS.redTshirt, PRODUCTS.onesie];
     await app.goToOverviewWith(ordered.map((p) => p.name));
     await app.checkoutOverview.finish();
     const { buffer } = await app.checkoutComplete.downloadOrderPdf();
-    const text = normalisePdfText(extractPdfText(buffer));
+    const text = normalizePdfText(extractPdfText(buffer));
     const expectedSubtotal = ordered.reduce((sum, p) => sum + p.price, 0);
     const expectedTax = Number((expectedSubtotal * TAX_RATE).toFixed(2));
     const expectedTotal = Number((expectedSubtotal + expectedTax).toFixed(2));
@@ -107,7 +107,7 @@ test.describe('TC-13 | Order receipt PDF', () => {
     await app.goToOverviewWith(all.map((p) => p.name));
     await app.checkoutOverview.finish();
     const { buffer } = await app.checkoutComplete.downloadOrderPdf();
-    const text = normalisePdfText(extractPdfText(buffer));
+    const text = normalizePdfText(extractPdfText(buffer));
     for (const product of all) expect(text, `${product.name} নেই`).toContain(product.name);
     const subtotal = all.reduce((sum, p) => sum + p.price, 0);
     expect(text).toContain(`$${subtotal.toFixed(2)}`);
@@ -118,7 +118,7 @@ test.describe('TC-13 | Order receipt PDF', () => {
     await app.goToOverviewWith([PRODUCTS.onesie.name]);
     await app.checkoutOverview.finish();
     const { buffer } = await app.checkoutComplete.downloadOrderPdf();
-    const text = normalisePdfText(extractPdfText(buffer));
+    const text = normalizePdfText(extractPdfText(buffer));
     expect(text).toContain('ORDER DETAILS');
     expect(text).toContain('Order Date');
     // "December 6, 2026 at 11:27 AM" ধরনের তারিখ থাকার কথা
@@ -134,9 +134,9 @@ test.describe('TC-13 | Order receipt PDF', () => {
     await app.checkoutOverview.finish();
     await app.checkoutComplete.expectOrderComplete();
     const { buffer } = await app.checkoutComplete.downloadOrderPdf();
-    // কোনো item ছাড়াই receipt নামে — behaviour টুকু নথিভুক্ত করা হচ্ছে
+    // কোনো item ছাড়াই receipt নামে — behavior টুকু নথিভুক্ত করা হচ্ছে
     expect(isPdf(buffer)).toBe(true);
-    const text = normalisePdfText(extractPdfText(buffer));
+    const text = normalizePdfText(extractPdfText(buffer));
     expect(text).toContain('Order Receipt');
     expect(text).toContain('$0.00');
   });
@@ -150,7 +150,7 @@ test.describe('TC-13 | Order receipt PDF', () => {
     expect(isPdf(first.buffer)).toBe(true);
     expect(isPdf(second.buffer)).toBe(true);
     // দুইবারই একই order, তাই ভেতরের লেখা একই হওয়া উচিত
-    expect(normalisePdfText(extractPdfText(second.buffer)))
+    expect(normalizePdfText(extractPdfText(second.buffer)))
       .toContain(PRODUCTS.bikeLight.name);
   });
 });

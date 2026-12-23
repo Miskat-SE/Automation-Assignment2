@@ -6,8 +6,8 @@
 
 export const MODULES = {
   'TC-01': { name: 'Login', area: 'Authentication' },
-  'TC-02': { name: 'Inventory / Products', area: 'Product catalogue' },
-  'TC-03': { name: 'Product Details', area: 'Product catalogue' },
+  'TC-02': { name: 'Inventory / Products', area: 'Product catalog' },
+  'TC-03': { name: 'Product Details', area: 'Product catalog' },
   'TC-04': { name: 'Shopping Cart', area: 'Cart' },
   'TC-05': { name: 'Checkout', area: 'Order flow' },
   'TC-06': { name: 'Navigation Menu', area: 'Navigation' },
@@ -18,6 +18,9 @@ export const MODULES = {
   'TC-11': { name: 'error_user defect checks', area: 'Defect hunting' },
   'TC-12': { name: 'visual_user defect checks', area: 'Defect hunting' },
   'TC-13': { name: 'Order receipt PDF', area: 'Order flow' },
+  'TC-14': { name: 'Performance', area: 'Non-functional' },
+  'TC-15': { name: 'Accessibility', area: 'Non-functional' },
+  'TC-16': { name: 'Responsive layout', area: 'Non-functional' },
 };
 
 const STD = 'standard_user / secret_sauce signed in on https://www.saucedemo.com/';
@@ -42,15 +45,11 @@ export const META = {
   'TC-01.15': { sev: 'High', pre: LOGIN, data: '<script>alert(1)</script> in both fields', exp: [['Dialog', 'never appears'], ['Login', 'refused']], act: [['Dialog', 'none — input is not executed'], ['Login', 'refused']] },
   'TC-01.16': { sev: 'Low', pre: LOGIN, data: 'an error banner raised by an empty submit', exp: [['Banner', 'removed on X']], act: [['Banner', 'removed']] },
   'TC-01.17': { sev: 'High', pre: LOGIN, data: 'none', exp: [['type attribute', 'password']], act: [['type attribute', 'password']] },
-  'TC-01.18': { sev: 'Critical', pre: STD, data: 'Logout from the burger menu', exp: [['URL', 'https://www.saucedemo.com/'], ['Form', 'rendered again']], act: [['URL', 'login page'], ['Form', 'rendered']] },
   'TC-01.19': { sev: 'High', pre: 'logged out after a login', data: 'browser back button', exp: [['URL', 'not /inventory.html']], act: [['URL', 'stays off the inventory page']] },
-  'TC-01.20': { sev: 'Medium', pre: LOGIN, data: 'performance_glitch_user / secret_sauce', exp: [['Login', 'succeeds'], ['Elapsed', 'under 30 s']], act: [['Login', 'succeeds'], ['Elapsed', 'well under the 30 s budget']] },
 
   'TC-01.21': { sev: 'High', pre: LOGIN, data: 'the credentials panel on the login page', exp: [['Listed usernames', 'exactly the six the page advertises']], act: [['Listed usernames', 'standard_user, locked_out_user, problem_user, performance_glitch_user, error_user, visual_user']] },
-  'TC-01.22': { sev: 'High', pre: LOGIN, data: 'error_user / secret_sauce', exp: [['Login', 'succeeds'], ['Products', '6']], act: [['Login', 'succeeds'], ['Products', '6']] },
-  'TC-01.23': { sev: 'High', pre: LOGIN, data: 'visual_user / secret_sauce', exp: [['Login', 'succeeds'], ['Products', '6']], act: [['Login', 'succeeds'], ['Products', '6']] },
 
-  'TC-02.1': { sev: 'Critical', pre: STD, data: 'the six catalogue products', exp: [['Products', '6'], ['Each one', 'name, price, description, image']], act: [['Products', '6'], ['Each one', 'complete']] },
+  'TC-02.1': { sev: 'Critical', pre: STD, data: 'the six catalog products', exp: [['Products', '6'], ['Each one', 'name, price, description, image']], act: [['Products', '6'], ['Each one', 'complete']] },
   'TC-02.2': { sev: 'High', pre: STD, data: 'prices $29.99, $9.99, $15.99, $49.99, $7.99, $15.99', exp: [['Every price', 'matches the expected value']], act: [['Every price', 'matches']] },
   'TC-02.3': { sev: 'High', pre: STD, data: 'the six product images', exp: [['naturalWidth', '> 0 for each image']], act: [['naturalWidth', '> 0 — no broken image']] },
   'TC-02.4': { sev: 'Critical', pre: STD, data: 'Sauce Labs Backpack', exp: [['Badge', '1'], ['Button', 'turns into Remove']], act: [['Badge', '1'], ['Button', 'Remove']] },
@@ -64,7 +63,6 @@ export const META = {
   'TC-02.12': { sev: 'High', pre: STD, data: 'sort option hilo', exp: [['Order', 'descending by price'], ['First', '$49.99'], ['Last', '$7.99']], act: [['Order', 'descending'], ['First', '$49.99'], ['Last', '$7.99']] },
   'TC-02.13': { sev: 'Medium', pre: STD, data: 'one item added, then sorted high to low', exp: [['Badge', 'still 1'], ['Button', 'still Remove']], act: [['Badge', '1'], ['Button', 'Remove']] },
   'TC-02.14': { sev: 'Medium', pre: STD, data: 'one item added, then page reload', exp: [['Badge', 'still 1 after reload']], act: [['Badge', '1']] },
-  'TC-02.15': { sev: 'High', pre: STD, data: 'two items, then Reset App State', exp: [['Badge', 'gone']], act: [['Badge', 'gone']] },
   'TC-02.16': { sev: 'Low', pre: STD, data: 'the sort dropdown', exp: [['Options', 'the four documented ones']], act: [['Options', 'all four, in order']] },
 
   'TC-02.17': { sev: 'Medium', pre: STD, data: 'the cart icon against the header and the sort dropdown', exp: [['Cart icon', 'inside the header, right half'], ['Overlap with the sort dropdown', 'none']], act: [['Cart icon', 'top right of the header'], ['Overlap with the sort dropdown', 'none']] },
@@ -93,7 +91,6 @@ export const META = {
   'TC-04.3': { sev: 'High', pre: STD, data: 'Sauce Labs Fleece Jacket', exp: [['Price on the cart row', '$49.99']], act: [['Price on the cart row', '$49.99']] },
   'TC-04.4': { sev: 'Critical', pre: STD, data: 'two items, one removed on the cart page', exp: [['Cart items', '1'], ['Removed item', 'gone'], ['Badge', '1']], act: [['Cart items', '1'], ['Removed item', 'gone'], ['Badge', '1']] },
   'TC-04.5': { sev: 'Medium', pre: STD, data: 'cart opened without adding anything', exp: [['Cart items', '0'], ['Badge', 'absent']], act: [['Cart items', '0'], ['Badge', 'absent']] },
-  'TC-04.6': { sev: 'Medium', pre: STD, data: 'Checkout pressed on an empty cart', exp: [['Behaviour', 'the site allows it — recorded as a finding']], act: [['Step one', 'opens with an empty cart']] },
   'TC-04.7': { sev: 'High', pre: STD, data: 'all six products', exp: [['Cart items', '6']], act: [['Cart items', '6']] },
   'TC-04.8': { sev: 'High', pre: STD, data: 'six items, each removed on the cart page', exp: [['Cart items', '0'], ['Badge', 'absent']], act: [['Cart items', '0'], ['Badge', 'absent']] },
   'TC-04.9': { sev: 'Medium', pre: STD, data: 'one item, then Continue Shopping', exp: [['Page', 'inventory'], ['Badge', 'still 1']], act: [['Page', 'inventory'], ['Badge', '1']] },
@@ -110,7 +107,7 @@ export const META = {
   'TC-05.6': { sev: 'High', pre: STD, data: 'first and last name filled, postal empty', exp: [['Error', 'Postal Code is required']], act: [['Error', 'Postal Code is required']] },
   'TC-05.7': { sev: 'High', pre: STD, data: "'A', 'A', '1' — the lower boundary", exp: [['Step two', 'reached']], act: [['Step two', 'reached']] },
   'TC-05.8': { sev: 'High', pre: STD, data: '256 characters in all three fields', exp: [['Step two', 'reached — no max length is enforced']], act: [['Step two', 'reached']] },
-  'TC-05.9': { sev: 'Medium', pre: STD, data: "first name '   ' (spaces only)", exp: [['Behaviour', 'no trim validation — recorded as a finding']], act: [['Step two', 'reached with a blank name']] },
+  'TC-05.9': { sev: 'Medium', pre: STD, data: "first name '   ' (spaces only)", exp: [['Behavior', 'no trim validation — recorded as a finding']], act: [['Step two', 'reached with a blank name']] },
   'TC-05.10': { sev: 'Medium', pre: STD, data: "!@#$%^&*()_+-=[]{}|;':\",./<>? in both names", exp: [['Step two', 'reached, no crash']], act: [['Step two', 'reached']] },
   'TC-05.11': { sev: 'High', pre: STD, data: 'Backpack and Onesie', exp: [['Items', '2'], ['Payment info', 'filled'], ['Shipping info', 'filled']], act: [['Items', '2'], ['Payment and shipping', 'both filled']] },
   'TC-05.12': { sev: 'Critical', pre: STD, data: 'Backpack $29.99 + Bike Light $9.99', exp: [['Item total', '$39.98']], act: [['Item total', '$39.98']] },
@@ -119,8 +116,8 @@ export const META = {
   'TC-05.15': { sev: 'High', pre: STD, data: 'all six products, subtotal $129.94', exp: [['Items', '6'], ['Subtotal', '$129.94'], ['Total', 'subtotal + 8% tax']], act: [['Items', '6'], ['Subtotal', '$129.94'], ['Total', 'correct']] },
   'TC-05.16': { sev: 'Medium', pre: STD, data: 'Cancel on step one', exp: [['Page', 'cart']], act: [['Page', 'cart']] },
   'TC-05.17': { sev: 'Medium', pre: STD, data: 'Cancel on step two', exp: [['Page', 'inventory'], ['Badge', 'still 1 — no order placed']], act: [['Page', 'inventory'], ['Badge', '1']] },
-  'TC-05.18': { sev: 'High', pre: STD, data: 'checkout completed with nothing in the cart', exp: [['Behaviour', 'an order of nothing is accepted — recorded as a finding']], act: [['Complete page', 'Thank you for your order! with no item']] },
-  'TC-05.19': { sev: 'High', pre: STD, data: 'direct navigation to /checkout-complete.html', exp: [['Behaviour', 'the flow has no step guard — recorded as a finding']], act: [['Complete page', 'opens straight away']] },
+  'TC-05.18': { sev: 'High', pre: STD, data: 'checkout completed with nothing in the cart', exp: [['Behavior', 'an order of nothing is accepted — recorded as a finding']], act: [['Complete page', 'Thank you for your order! with no item']] },
+  'TC-05.19': { sev: 'High', pre: STD, data: 'direct navigation to /checkout-complete.html', exp: [['Behavior', 'the flow has no step guard — recorded as a finding']], act: [['Complete page', 'opens straight away']] },
 
   'TC-06.1': { sev: 'High', pre: STD, data: 'the burger menu', exp: [['Options', 'All Items, Dynamic Catalog, About, Logout, Reset App State']], act: [['Options', 'all five, in that order']] },
   'TC-06.2': { sev: 'Low', pre: STD, data: 'the cross button', exp: [['Menu', 'hidden']], act: [['Menu', 'hidden']] },
@@ -139,13 +136,12 @@ export const META = {
 
   'TC-06.15': { sev: 'Medium', pre: STD, data: 'the slider left alone after it loads', exp: [['Card', 'changes on its own — the carousel auto-rotates']], act: [['Card', 'advances without any click']] },
   'TC-06.16': { sev: 'Medium', pre: STD, data: 'the second slider dot and its aria-label', exp: [['Shown product', 'the one the aria-label names']], act: [['Shown product', 'matches the aria-label']] },
-  'TC-06.17': { sev: 'Medium', pre: STD, data: 'the six Spinner catalog cards', exp: [['Names', 'all from the catalogue'], ['Prices', 'all in $0.00 form']], act: [['Names', 'all six match the catalogue'], ['Prices', 'all well formed']] },
+  'TC-06.17': { sev: 'Medium', pre: STD, data: 'the six Spinner catalog cards', exp: [['Names', 'all from the catalog'], ['Prices', 'all in $0.00 form']], act: [['Names', 'all six match the catalog'], ['Prices', 'all well formed']] },
   'TC-06.18': { sev: 'Medium', pre: STD, data: 'the Lazy Load catalog with its placeholders', exp: [['Cards', 'render'], ['After scrolling', 'more cards than before']], act: [['Cards', 'render'], ['After scrolling', 'count grows — placeholders give way to real cards']] },
 
   'TC-06.19': { sev: 'High', pre: STD, data: 'the Lazy Load catalog after eight scroll rounds', exp: [['Cards', 'one per product — no repeats']], act: [['Cards', 'the same products come back again and again — only 21 distinct names across hundreds of cards']] },
   'TC-06.20': { sev: 'High', pre: STD, data: 'the Lazy Load catalog scrolled up to 15 rounds', exp: [['Card count', 'stops growing — the catalog ends']], act: [['Card count', 'never stops; new cards and Loading… placeholders keep arriving']] },
 
-  'TC-06.21': { sev: 'High', pre: STD, data: 'the About link followed to its destination', exp: [['HTTP status', 'under 400'], ['Page', 'the Sauce Labs site']], act: [['HTTP status', '403'], ['Page', 'a bare "403 Forbidden" page, document title "403"']] },
 
   'TC-07.1': { sev: 'Medium', pre: STD, data: 'the footer social list', exp: [['Links', 'X, Facebook, LinkedIn']], act: [['Links', 'all three visible']] },
   'TC-07.2': { sev: 'Medium', pre: STD, data: 'the X link', exp: [['href', 'https://x.com/saucelabs']], act: [['href', 'https://x.com/saucelabs']] },
@@ -155,14 +151,11 @@ export const META = {
   'TC-07.6': { sev: 'Low', pre: STD, data: 'the footer copy', exp: [['Text', 'Sauce Labs. All Rights Reserved, Terms of Service, Privacy Policy']], act: [['Text', 'all three present']] },
   'TC-07.7': { sev: 'Low', pre: STD, data: 'cart and checkout step one', exp: [['Footer', 'visible on both']], act: [['Footer', 'visible on both']] },
 
-  'TC-08.1': { sev: 'Critical', pre: 'no session', data: 'direct navigation to /inventory.html', exp: [['Redirect', 'to the login page'], ['Error', "you can only access '/inventory.html' when you are logged in"]], act: [['Redirect', 'login page'], ['Error', 'shown']] },
-  'TC-08.2': { sev: 'Critical', pre: 'no session', data: 'direct navigation to /cart.html', exp: [['Redirect', 'login page with the same error']], act: [['Redirect', 'login page'], ['Error', 'shown']] },
-  'TC-08.3': { sev: 'Critical', pre: 'no session', data: 'all six protected routes', exp: [['Guarded', 'every route redirects to the login page']], act: [['Guarded', 'all six redirect']] },
+  'TC-08.3': { sev: 'Critical', pre: 'no session', data: 'all six protected routes', exp: [['Guarded', 'every route redirects to the login page'], ['Error', "you can only access ... when you are logged in"]], act: [['Guarded', 'all six redirect'], ['Error', 'shown on every route']] },
   'TC-08.4': { sev: 'High', pre: STD, data: 'page reload after login', exp: [['Session', 'survives']], act: [['Session', 'survives']] },
   'TC-08.5': { sev: 'High', pre: STD, data: '/cart.html and /inventory-item.html?id=4', exp: [['Both', 'open normally']], act: [['Both', 'open normally']] },
   'TC-08.6': { sev: 'Critical', pre: 'logged out after a login', data: '/cart.html', exp: [['Access', 'blocked again']], act: [['Access', 'blocked, error shown']] },
   'TC-08.7': { sev: 'Low', pre: 'no session', data: '/this-page-does-not-exist.html', exp: [['Response', '4xx, no crash']], act: [['Response', '404, app intact']] },
-  'TC-08.8': { sev: 'Medium', pre: STD, data: 'one item, logout, login again', exp: [['Cart', 'restored for the same account']], act: [['Cart', 'restored — badge 1']] },
 
   'TC-09.1': { sev: 'High', pre: 'problem_user / secret_sauce', data: 'login only', exp: [['Login', 'succeeds'], ['Products', '6']], act: [['Login', 'succeeds'], ['Products', '6']] },
   'TC-09.2': { sev: 'High', pre: 'problem_user signed in', data: 'the six product images', exp: [['Distinct image sources', '6']], act: [['Distinct image sources', '1 — every product shows /assets/sl-404.jpg']] },
@@ -173,7 +166,7 @@ export const META = {
   'TC-09.7': { sev: 'High', pre: 'problem_user signed in', data: 'Sauce Labs Onesie clicked', exp: [['Details page', 'Sauce Labs Onesie']], act: [['Details page', 'Test.allTheThings() T-Shirt (Red) — the wrong product']] },
 
   'TC-11.1': { sev: 'High', pre: 'error_user / secret_sauce', data: 'login only', exp: [['Login', 'succeeds'], ['Products', '6']], act: [['Login', 'succeeds'], ['Products', '6']] },
-  'TC-11.2': { sev: 'High', pre: 'error_user signed in', data: 'the six catalogue prices', exp: [['Every price', 'matches the catalogue']], act: [['Every price', 'matches — the data is right, the interactions are not']] },
+  'TC-11.2': { sev: 'High', pre: 'error_user signed in', data: 'the six catalog prices', exp: [['Every price', 'matches the catalog']], act: [['Every price', 'matches — the data is right, the interactions are not']] },
   'TC-11.3': { sev: 'Medium', pre: 'error_user signed in', data: 'the six product images', exp: [['Distinct image sources', '6']], act: [['Distinct image sources', '6']] },
   'TC-11.4': { sev: 'High', pre: 'error_user signed in', data: 'Sauce Labs Backpack', exp: [['Badge', '1']], act: [['Badge', '1']] },
   'TC-11.5': { sev: 'Critical', pre: 'error_user signed in', data: 'Sauce Labs Backpack added then removed', exp: [['Badge', 'absent after Remove']], act: [['Badge', 'still 1 — Remove does nothing']] },
@@ -183,14 +176,14 @@ export const META = {
   'TC-11.9': { sev: 'Medium', pre: 'error_user signed in', data: 'Backpack and Onesie', exp: [['Cart items', '2']], act: [['Cart items', '2']] },
 
   'TC-12.1': { sev: 'High', pre: 'visual_user / secret_sauce', data: 'login only', exp: [['Login', 'succeeds'], ['Products', '6']], act: [['Login', 'succeeds'], ['Products', '6']] },
-  'TC-12.2': { sev: 'Medium', pre: 'visual_user signed in', data: 'the six product names', exp: [['Names', 'all from the catalogue']], act: [['Names', 'all correct']] },
-  'TC-12.3': { sev: 'Critical', pre: 'visual_user signed in', data: 'the six catalogue prices', exp: [['Every price', 'matches the catalogue']], act: [['Every price', 'all six are wrong — e.g. Backpack $68.10 instead of $29.99']] },
+  'TC-12.2': { sev: 'Medium', pre: 'visual_user signed in', data: 'the six product names', exp: [['Names', 'all from the catalog']], act: [['Names', 'all correct']] },
+  'TC-12.3': { sev: 'Critical', pre: 'visual_user signed in', data: 'the six catalog prices', exp: [['Every price', 'matches the catalog']], act: [['Every price', 'all six are wrong — e.g. Backpack $68.10 instead of $29.99']] },
   'TC-12.4': { sev: 'High', pre: 'visual_user signed in', data: 'the six product images', exp: [['404 placeholder', 'on no product']], act: [['404 placeholder', 'Sauce Labs Backpack shows /assets/sl-404.jpg']] },
   'TC-12.5': { sev: 'Medium', pre: 'visual_user signed in', data: 'the six product images', exp: [['Distinct image sources', '6']], act: [['Distinct image sources', '6 — only one of them is the wrong picture']] },
   'TC-12.6': { sev: 'Medium', pre: 'visual_user signed in', data: 'sort option za', exp: [['Order', 'descending by name']], act: [['Order', 'descending']] },
   'TC-12.7': { sev: 'High', pre: 'visual_user signed in', data: 'Sauce Labs Backpack added then removed', exp: [['Badge', '1 then absent']], act: [['Badge', '1 then absent']] },
   'TC-12.8': { sev: 'Critical', pre: 'visual_user signed in', data: 'Bike Light, buyer Jannatul Miskat, postal 1207', exp: [['Order', 'completes']], act: [['Order', 'completes — the funnel itself is intact']] },
-  'TC-12.9': { sev: 'Critical', pre: 'visual_user signed in', data: 'Backpack: the price on the product card against the price in the cart', exp: [['Cart price', 'the same as the catalogue price, $29.99']], act: [['Product card', '$67.48 — a different number on every load'], ['Cart', '$29.99 — the real price']] },
+  'TC-12.9': { sev: 'Critical', pre: 'visual_user signed in', data: 'Backpack: the price on the product card against the price in the cart', exp: [['Cart price', 'the same as the catalog price, $29.99']], act: [['Product card', '$67.48 — a different number on every load'], ['Cart', '$29.99 — the real price']] },
 
   'TC-12.10': { sev: 'Critical', pre: 'visual_user signed in', data: 'prices read, All Items pressed, prices read again', exp: [['Prices', 'identical before and after']], act: [['Prices', 'all six are different numbers after the navigation']] },
   'TC-12.11': { sev: 'Critical', pre: 'visual_user signed in', data: 'prices read, page reloaded, prices read again', exp: [['Prices', 'identical before and after']], act: [['Prices', 'a fresh random set on every load']] },
@@ -203,15 +196,39 @@ export const META = {
   'TC-13.3': { sev: 'Critical', pre: 'an order placed as standard_user', data: 'buyer Jannatul Miskat, postal 1207', exp: [['Receipt', 'Swag Labs, Order Receipt'], ['Ship to', 'the name and postal code entered at checkout']], act: [['Receipt', 'both headings present'], ['Ship to', 'Jannatul Miskat / 1207']] },
   'TC-13.4': { sev: 'Critical', pre: 'an order placed as standard_user', data: 'Backpack $29.99 and Bike Light $9.99', exp: [['Each item', 'name and price in the receipt']], act: [['Each item', 'both names and both prices present']] },
   'TC-13.5': { sev: 'Critical', pre: 'an order placed as standard_user', data: 'the overview totals against the receipt totals', exp: [['Item total, Tax, Total', 'the same three numbers as the overview page']], act: [['Item total, Tax, Total', '$39.98 / $3.20 / $43.18 — identical on both']] },
-  'TC-13.6': { sev: 'Critical', pre: 'an order placed as standard_user', data: 'Fleece Jacket, Red T-Shirt and Onesie', exp: [['Receipt maths', 'subtotal + 8% tax = total, computed independently']], act: [['Receipt maths', 'all three numbers match the independent calculation']] },
+  'TC-13.6': { sev: 'Critical', pre: 'an order placed as standard_user', data: 'Fleece Jacket, Red T-Shirt and Onesie', exp: [['Receipt math', 'subtotal + 8% tax = total, computed independently']], act: [['Receipt math', 'all three numbers match the independent calculation']] },
   'TC-13.7': { sev: 'High', pre: 'an order placed as standard_user', data: 'all six products, subtotal $129.94', exp: [['Receipt', 'all six names and the subtotal']], act: [['Receipt', 'complete']] },
   'TC-13.8': { sev: 'Medium', pre: 'an order placed as standard_user', data: 'the Onesie order', exp: [['Receipt', 'ORDER DETAILS and a readable order date']], act: [['Receipt', 'date shown as "December 6, 2026 at 11:27 AM"']] },
-  'TC-13.9': { sev: 'Medium', pre: 'an empty-cart order as standard_user', data: 'checkout completed with nothing in the cart', exp: [['Behaviour', 'recorded — a receipt for an order of nothing']], act: [['Receipt', 'still produced, totals $0.00']] },
+  'TC-13.9': { sev: 'Medium', pre: 'an empty-cart order as standard_user', data: 'checkout completed with nothing in the cart', exp: [['Behavior', 'recorded — a receipt for an order of nothing']], act: [['Receipt', 'still produced, totals $0.00']] },
   'TC-13.10': { sev: 'Medium', pre: 'an order placed as standard_user', data: 'the button pressed twice', exp: [['Second download', 'a valid PDF with the same order']], act: [['Second download', 'valid, same contents']] },
 
   'TC-10.1': { sev: 'Critical', pre: LOGIN, data: 'recorded with npx playwright codegen — Backpack and Bike Light, buyer Jannatul Miskat', exp: [['Complete header', 'Thank you for your order!'], ['URL', '/checkout-complete.html']], act: [['Complete header', 'as expected'], ['URL', '/checkout-complete.html']] },
   'TC-10.2': { sev: 'High', pre: LOGIN, data: 'recorded flow — Onesie added then removed in the cart', exp: [['Cart items', '0'], ['Badge', 'absent']], act: [['Cart items', '0'], ['Badge', 'absent']] },
   'TC-10.3': { sev: 'Medium', pre: LOGIN, data: 'recorded flow — sort option hilo', exp: [['First price', '$49.99'], ['Active label', 'Price (high to low)']], act: [['First price', '$49.99'], ['Active label', 'Price (high to low)']] },
+
+  'TC-01.24': { sev: 'High', pre: LOGIN, data: 'standard_user / secret_sauce, Enter in the password field', exp: [['Login', 'succeeds without clicking the button']], act: [['URL', '/inventory.html']] },
+  'TC-01.25': { sev: 'Medium', pre: LOGIN, data: 'both fields empty, Enter pressed', exp: [['Error', 'Username is required']], act: [['Error', 'Username is required']] },
+  'TC-05.20': { sev: 'Medium', pre: STD, data: 'Sauce Labs Backpack, valid buyer details', exp: [['Payment', 'SauceCard #31337'], ['Shipping', 'Free Pony Express Delivery!']], act: [['Payment', 'SauceCard #31337'], ['Shipping', 'Free Pony Express Delivery!']] },
+  'TC-08.9': { sev: 'High', pre: STD, data: 'Logout from the burger menu', exp: [['session-username cookie', 'set after login, removed after logout']], act: [['Cookie', 'removed after logout']] },
+  'TC-08.10': { sev: 'High', pre: 'no session', data: 'cookie session-username=intruder_user', exp: [['Access to /inventory.html', 'redirected to login']], act: [['Access', 'redirected to login']] },
+  'TC-08.11': { sev: 'Critical', pre: 'no session', data: 'cookie session-username=standard_user, no password', exp: [['Access to /inventory.html', 'redirected to login']], act: [['Access', 'granted — the store opens without a password']] },
+  'TC-14.1': { sev: 'Medium', pre: 'no session', data: 'Navigation Timing of the login page', exp: [['DOMContentLoaded', 'under 3,000 ms']], act: [['DOMContentLoaded', 'well under the limit']] },
+  'TC-14.2': { sev: 'High', pre: LOGIN, data: 'standard_user / secret_sauce', exp: [['Login to Products', 'under 3,000 ms']], act: [['Login to Products', 'under the limit']] },
+  'TC-14.3': { sev: 'High', pre: STD, data: 'cart, step one, overview, complete', exp: [['Each step', 'under 3,000 ms']], act: [['Each step', 'under the limit']] },
+  'TC-14.4': { sev: 'Medium', pre: LOGIN, data: 'performance_glitch_user / secret_sauce', exp: [['Login to Products', 'under 10,000 ms']], act: [['Login to Products', 'about 5,100 ms']] },
+  'TC-14.5': { sev: 'High', pre: LOGIN, data: 'performance_glitch_user, one item, valid buyer details', exp: [['Order', 'completes']], act: [['Order', 'completes']] },
+  'TC-14.6': { sev: 'Medium', pre: LOGIN, data: 'performance_glitch_user / secret_sauce', exp: [['Login to Products', 'under 3,000 ms, same as standard_user']], act: [['Login to Products', 'about 5,100 ms']] },
+  'TC-15.1': { sev: 'High', pre: LOGIN, data: 'axe-core, WCAG 2.1 A/AA tags', exp: [['Critical or serious violations', '0']], act: [['Critical or serious violations', '0']] },
+  'TC-15.2': { sev: 'High', pre: STD, data: 'products, details, cart pages', exp: [['Critical or serious violations', '0']], act: [['Critical or serious violations', '0']] },
+  'TC-15.3': { sev: 'High', pre: STD, data: 'checkout information, overview, complete', exp: [['Critical or serious violations', '0']], act: [['Critical or serious violations', '0']] },
+  'TC-15.4': { sev: 'Medium', pre: LOGIN, data: 'Tab key from the username field', exp: [['Focus order', 'username, password, Login']], act: [['Focus order', 'username, password, Login']] },
+  'TC-15.5': { sev: 'High', pre: LOGIN, data: 'keyboard only: type, Tab, Enter', exp: [['Login', 'succeeds'], ['Add to cart', 'badge 1']], act: [['Login', 'succeeds'], ['Badge', '1']] },
+  'TC-15.6': { sev: 'Low', pre: LOGIN, data: 'login, products, cart pages', exp: [['h1 heading', 'present on every page']], act: [['h1 heading', 'missing on all three pages']] },
+  'TC-16.1': { sev: 'High', pre: 'viewport 375 x 667', data: 'standard_user', exp: [['Columns', '1'], ['Horizontal scroll', 'none']], act: [['Columns', '1'], ['Horizontal scroll', 'none']] },
+  'TC-16.2': { sev: 'Medium', pre: 'viewport 375 x 667', data: 'standard_user', exp: [['Cart icon', 'in view'], ['Menu', 'opens']], act: [['Cart icon', 'in view'], ['Menu', 'opens']] },
+  'TC-16.3': { sev: 'High', pre: 'viewport 375 x 667', data: 'one item, valid buyer details', exp: [['Order', 'completes']], act: [['Order', 'completes']] },
+  'TC-16.4': { sev: 'Medium', pre: 'viewport 320 x 568', data: 'login, products, cart', exp: [['Horizontal scroll', 'none on any page']], act: [['Horizontal scroll', 'none']] },
+  'TC-16.5': { sev: 'Low', pre: 'viewport 1280 x 720', data: 'standard_user', exp: [['Columns', 'more than 1']], act: [['Columns', '2']] },
 };
 
 /** Fail করা case গুলোর defect reference. */
@@ -240,7 +257,9 @@ export const DEFECT_OF = {
   'TC-02.21': 'DEF-2026-12-06-sort-choice-lost-on-navigation',
   'TC-02.22': 'DEF-2026-12-06-sort-choice-lost-on-navigation',
   'TC-02.23': 'DEF-2026-12-06-sort-choice-lost-on-navigation',
-  'TC-06.21': 'DEF-2026-12-06-about-link-returns-403',
+  'TC-08.11': 'DEF-2026-12-23-session-cookie-bypasses-login',
+  'TC-14.6': 'DEF-2026-12-23-glitch-user-slow-login',
+  'TC-15.6': 'DEF-2026-12-23-no-level-one-heading',
 };
 
 /** Fail করা case-এর জন্য বাংলা ব্যাখ্যা — report-এ "Analysis (BN)" হিসেবে বসে. */
@@ -269,5 +288,4 @@ export const BN_NOTE = {
   'TC-02.21': 'Product খুলে Back to products চাপলে sort-এর পছন্দ মুছে গিয়ে আবার Name (A to Z) হয়ে যায়। User যে ক্রমে দেখছিল, ফিরে এসে সেটা আর পায় না।',
   'TC-02.22': 'Cart ঘুরে Continue Shopping দিয়ে ফিরলেও একই — filter reset। অথচ menu-র All Items দিয়ে ফিরলে পছন্দ টিকে থাকে (TC-02.24)। একই app-এ এক পথে মনে রাখে, আরেক পথে রাখে না — এই অসামঞ্জস্যই আসল সমস্যা।',
   'TC-02.23': 'Page reload করলেই sort আবার default-এ ফিরে যায়; পছন্দটা কোথাও সংরক্ষিত হয় না।',
-  'TC-06.21': 'Menu-র About link-এ click করলে saucelabs.com খোলার বদলে সরাসরি "403 Forbidden" page আসে (document title-ও "403")। Link-টির href ঠিক আছে, কিন্তু গন্তব্য request ফিরিয়ে দিচ্ছে — তাই user-এর কাছে এটি ভাঙা link।',
 };

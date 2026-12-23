@@ -4,7 +4,7 @@ import { App, PRODUCTS, MENU_ITEMS, DYNAMIC_CATALOG_ITEMS, DYNAMIC_CATALOG_PAGES
 /**
  * TC-06 | Burger menu / navigation module
  * All Items, About, Logout, Reset App State — চারটি menu item
- * আর menu open/close behaviour এখানে যাচাই করা হয়।
+ * আর menu open/close behavior এখানে যাচাই করা হয়।
  */
 test.describe('TC-06 | Navigation Menu', () => {
   let app: App;
@@ -93,7 +93,7 @@ test.describe('TC-06 | Navigation Menu', () => {
     // প্রথম click-এ খোলে
     await app.inventory.openDynamicCatalog();
     await expect(app.inventory.dynamicCatalogLink).toHaveAttribute('aria-expanded', 'true');
-    // দ্বিতীয় click-এ বন্ধ হয় — toggle behaviour
+    // দ্বিতীয় click-এ বন্ধ হয় — toggle behavior
     await app.inventory.dynamicCatalogLink.click();
     await expect(app.inventory.dynamicCatalogLink).toHaveAttribute('aria-expanded', 'false');
   });
@@ -208,7 +208,7 @@ test.describe('TC-06 | Navigation Menu', () => {
     await expect(app.dynamicCatalog.cards).toHaveCount(TOTAL_PRODUCTS, { timeout: 20_000 });
     const names = (await app.dynamicCatalog.cardNames.allTextContents()).map((t) => t.trim());
     const prices = (await app.dynamicCatalog.cardPrices.allTextContents()).map((t) => t.trim());
-    // ছয়টি নামই catalogue-এর, আর প্রতিটি দাম $ দিয়ে শুরু
+    // ছয়টি নামই catalog-এর, আর প্রতিটি দাম $ দিয়ে শুরু
     for (const name of names) expect(ALL_PRODUCT_NAMES).toContain(name);
     for (const price of prices) expect(price).toMatch(/^\$\d+\.\d{2}$/);
   });

@@ -1,7 +1,7 @@
 {
   "name": "automation-assignment2",
   "version": "1.0.0",
-  "description": "SauceDemo (Swag Labs) functional automation — Playwright + POM. Tester: Jannatul Miskat Chowdhury",
+  "description": "SauceDemo (Swag Labs) functional automation — Playwright + POM. Tester: Jannatul Miskat Chowdhury (ID: 2405207)",
   "main": "index.js",
   "scripts": {
     "test": "playwright test",

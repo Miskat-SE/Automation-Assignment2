@@ -5,7 +5,7 @@ import { App, USERS, PRODUCTS, CHECKOUT, TOTAL_PRODUCTS } from '../src';
  * TC-11 | error_user — defect hunting suite
  * Login page-এ ঘোষিত ৬টি account-এর ৫ম টি। নাম থেকেই বোঝা যায়
  * এতে functional error রাখা আছে, কিন্তু কোথায় কোথায় তা ঘোষণা করা নেই —
- * তাই প্রতিটি core feature ধরে ধরে *সঠিক* behaviour assert করা হয়েছে।
+ * তাই প্রতিটি core feature ধরে ধরে *সঠিক* behavior assert করা হয়েছে।
  * যেগুলো fail করে সেগুলোই আসল defect।
  */
 test.describe('TC-11 | error_user defect checks', () => {
@@ -29,7 +29,7 @@ test.describe('TC-11 | error_user defect checks', () => {
 
   // TC-11.2 — product-এর নাম আর price ঠিক আছে কিনা
   test('TC-11.2 | Positive: product names and prices are correct for error_user', async () => {
-    // Catalogue data এই account-এ ঠিকই থাকে, সমস্যা interaction-এ
+    // Catalog data এই account-এ ঠিকই থাকে, সমস্যা interaction-এ
     for (const product of Object.values(PRODUCTS)) {
       await expect(app.inventory.itemCard(product.name).locator('.inventory_item_price'))
         .toHaveText(`$${product.price}`);

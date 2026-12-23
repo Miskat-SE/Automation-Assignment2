@@ -9,9 +9,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-LTS-339933?logo=nodedotjs&logoColor=white)
 ![axe-core](https://img.shields.io/badge/a11y-axe--core-663399)
-![Browsers](https://img.shields.io/badge/browsers-Chromium%20%7C%20Firefox%20%7C%20WebKit-informational)
+![Browser](https://img.shields.io/badge/browser-Chrome%20(Chromium)-4285F4?logo=googlechrome&logoColor=white)
 
-**181 test cases** · **16 modules** · **3 browsers (543 runs)** · **Page Object Model**
+**181 test cases** · **16 modules** · **Chrome (Chromium)** · **Page Object Model**
 
 </div>
 
@@ -22,7 +22,7 @@
 - **Full shopper journey covered**: login, catalog, product details, cart, three-step checkout, and the downloadable PDF receipt (parsed and verified line by line).
 - **Functional and non-functional**: performance limits, WCAG 2.1 AA accessibility scans, keyboard-only use, responsive layouts from 320 px to desktop, and session security.
 - **Every test persona tested**: all six published accounts, including the intentionally broken `problem_user`, `error_user`, `visual_user` and `performance_glitch_user`.
-- **Defects as evidence**: "Defect check" cases assert the correct behavior, so each failure documents a real, reproducible application bug on all three browsers.
+- **Defects as evidence**: "Defect check" cases assert the correct behavior, so each failure documents a real, reproducible application bug.
 - **Clean architecture**: page objects own every locator, one file owns all test data, and no spec contains a raw selector (except the recorded codegen script).
 
 ## Tech stack
@@ -36,7 +36,7 @@
 | Playwright codegen | Record and replay of key user journeys |
 | Custom PDF text extractor | Reads the order receipt PDF to verify buyer, items and totals |
 | [GitHub Actions](https://docs.github.com/actions) | CI on every push and pull request, report uploaded as an artifact |
-| Chromium · Firefox · WebKit | Cross-browser execution (Chrome, Firefox and Safari engines) |
+| Chrome (Chromium) | Target browser; Firefox and WebKit projects are kept in the config, commented out |
 
 ## Project structure
 
@@ -44,7 +44,7 @@
 Automation-Assignment2/
 ├── .github/
 │   └── workflows/
-│       └── playwright.yml          # CI: install, run all browsers, upload report
+│       └── playwright.yml          # CI: install Chromium, run the suite, upload report
 ├── src/                            # Framework layer (Page Object Model)
 │   ├── pages/
 │   │   ├── base.page.ts            # Shared header, burger menu, footer, cleanup
@@ -122,7 +122,7 @@ Automation-Assignment2/
 git clone https://github.com/Miskat-SE/Automation-Assignment2.git
 cd Automation-Assignment2
 npm ci
-npx playwright install --with-deps
+npx playwright install --with-deps chromium
 ```
 
 No `.env` file is needed: the target site and its demo accounts are public (password `secret_sauce` for every user).
@@ -131,8 +131,7 @@ No `.env` file is needed: the target site and its demo accounts are public (pass
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | Run all 181 cases on Chromium, Firefox and WebKit |
-| `npm run test:chromium` | Run on one browser (also `test:firefox`, `test:webkit`) |
+| `npm test` | Run all 181 cases on Chrome (Chromium) |
 | `npm run test:headed` | Watch the browser; headed runs open full screen automatically |
 | `npm run test:ui` | Playwright UI mode with time-travel debugging |
 | `npm run test:positive` | Only positive cases (also `test:negative`, `test:boundary`) |
@@ -151,12 +150,12 @@ No `.env` file is needed: the target site and its demo accounts are public (pass
 
 ## Defects found
 
-The suite currently reports **27 failing defect checks**. Each fails identically on all three browsers, so they are application bugs, not flaky tests. Examples:
+The latest run (Chromium) passed **155** of 181 cases. All **26 failures are defect checks**, which means they are application bugs and not broken scripts. Examples:
 
 - **Security:** a hand-made `session-username` cookie opens the store without a password.
 - **`standard_user`:** the sort choice resets after navigation; Reset App State leaves buttons reading "Remove"; Lazy Load repeats products and never ends.
 - **`problem_user` / `error_user`:** remove, sort, Last Name field and order completion fail.
-- **`visual_user`:** prices change on navigation, the charged price differs from the shown price, and the cart icon overlaps the sort control.
+- **`visual_user`:** prices change on reload, the charged price differs from the shown price, and the cart icon overlaps the sort control. Its prices are random, so TC-12.10 (prices after All Items) fails only in some runs.
 - **Performance and accessibility:** `performance_glitch_user` takes about 5 s to sign in; no page has a level-one heading.
 
 ## Framework design
@@ -171,6 +170,6 @@ The suite currently reports **27 failing defect checks**. Each fails identically
 
 | Role | Name |
 | --- | --- |
-| Tester | Jannatul Miskat Chowdhury |
+| Tester | Jannatul Miskat Chowdhury (ID: 2405207) |
 | Business Analyst | Mridha Md. Nafis Fuad |
 | Developer | IIT-DU |

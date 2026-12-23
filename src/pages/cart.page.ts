@@ -67,7 +67,7 @@ export class CartPage extends BasePage {
     await this.checkoutButton.click();
   }
 
-  /** Cart-এর সব item-এর price total করে — overview page-এর maths verify করতে লাগে। */
+  /** Cart-এর সব item-এর price total করে — overview page-এর math verify করতে লাগে। */
   async itemsSubtotal(): Promise<number> {
     const prices = await this.page.locator('.cart_item .inventory_item_price').allTextContents();
     return prices.reduce((sum, p) => sum + Number(p.replace('$', '').trim()), 0);

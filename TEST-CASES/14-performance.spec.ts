@@ -8,6 +8,9 @@ import { App, USERS, PRODUCTS, CHECKOUT, PERF_LIMITS } from '../src';
  * performance_glitch_user ইচ্ছে করেই ধীর, তাই তার জন্য আলাদা boundary।
  */
 test.describe('TC-14 | Performance', () => {
+  // test.fail() = জানা defect, এখনো আছে বলে test fail করাই প্রত্যাশিত (CI সবুজ থাকে)।
+  // Defect fix হলে test pass করবে, Playwright সেটাকে "expected to fail, but passed" বলে
+  // লাল করবে — তখন test.fail() সরিয়ে সাধারণ test() করে দিতে হবে।
   let app: App;
 
   test.beforeEach(async ({ page }) => {
@@ -79,7 +82,7 @@ test.describe('TC-14 | Performance', () => {
   });
 
   // TC-14.6 — Defect check: glitch user-এরও সাধারণ user-এর মতো ৩ সেকেন্ডে login হওয়া উচিত
-  test('TC-14.6 | Defect check: performance_glitch_user should sign in as fast as standard_user', async () => {
+  test.fail('TC-14.6 | Defect check: performance_glitch_user should sign in as fast as standard_user', async () => {
     const elapsed = await timedLogin(USERS.glitch.username);
     expect(elapsed, `login লেগেছে ${elapsed} ms, সীমা ${PERF_LIMITS.login} ms`).toBeLessThan(PERF_LIMITS.login);
   });

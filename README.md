@@ -22,7 +22,7 @@
 - **Full shopper journey covered**: login, catalog, product details, cart, three-step checkout, and the downloadable PDF receipt (parsed and verified line by line).
 - **Functional and non-functional**: performance limits, WCAG 2.1 AA accessibility scans, keyboard-only use, responsive layouts from 320 px to desktop, and session security.
 - **Every test persona tested**: all six published accounts, including the intentionally broken `problem_user`, `error_user`, `visual_user` and `performance_glitch_user`.
-- **Defects as evidence**: "Defect check" cases assert the correct behavior, so each failure documents a real, reproducible application bug.
+- **Defects as evidence**: "Defect check" cases assert the correct behavior; the 26 that expose live bugs are marked `test.fail()`, keeping CI green while still documenting every defect.
 - **Clean architecture**: page objects own every locator, one file owns all test data, and no spec contains a raw selector (except the recorded codegen script).
 
 ## Tech stack
@@ -150,12 +150,12 @@ No `.env` file is needed: the target site and its demo accounts are public (pass
 
 ## Defects found
 
-The latest run (Chromium) passed **155** of 181 cases. All **26 failures are defect checks**, which means they are application bugs and not broken scripts. Examples:
+The latest run (Chromium) passed **155** of 181 cases. The other **26 are known defects**: each is marked with `test.fail()`, so it is reported as an expected failure and CI stays green. If a defect gets fixed, its test passes unexpectedly and CI turns red, which signals that the `test.fail()` marker should be removed. Examples:
 
 - **Security:** a hand-made `session-username` cookie opens the store without a password.
 - **`standard_user`:** the sort choice resets after navigation; Reset App State leaves buttons reading "Remove"; Lazy Load repeats products and never ends.
 - **`problem_user` / `error_user`:** remove, sort, Last Name field and order completion fail.
-- **`visual_user`:** prices change on reload, the charged price differs from the shown price, and the cart icon overlaps the sort control. Its prices are random, so TC-12.10 (prices after All Items) fails only in some runs.
+- **`visual_user`:** prices change on reload, the charged price differs from the shown price, and the cart icon overlaps the sort control.
 - **Performance and accessibility:** `performance_glitch_user` takes about 5 s to sign in; no page has a level-one heading.
 
 ## Framework design

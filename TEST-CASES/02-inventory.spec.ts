@@ -7,6 +7,9 @@ import { App, PRODUCTS, ALL_PRODUCT_NAMES, TOTAL_PRODUCTS } from '../src';
  * আর cart badge-এর min/max boundary এখানে check করা হয়।
  */
 test.describe('TC-02 | Inventory / Products', () => {
+  // test.fail() = জানা defect, এখনো আছে বলে test fail করাই প্রত্যাশিত (CI সবুজ থাকে)।
+  // Defect fix হলে test pass করবে, Playwright সেটাকে "expected to fail, but passed" বলে
+  // লাল করবে — তখন test.fail() সরিয়ে সাধারণ test() করে দিতে হবে।
   let app: App;
 
   // beforeEach — login করে Products page-এ পৌঁছানো, প্রতিটি test-এর common setup।
@@ -199,7 +202,7 @@ test.describe('TC-02 | Inventory / Products', () => {
     expect(await app.inventory.productPrices()).toEqual(before);
   });
   // TC-02.21 — product খুলে ফিরে এলে filter-এর পছন্দ থাকা উচিত
-  test('TC-02.21 | Defect check: the sort choice should survive opening a product and coming back', async () => {
+  test.fail('TC-02.21 | Defect check: the sort choice should survive opening a product and coming back', async () => {
     await app.inventory.sortBy('hilo');
     const before = await app.inventory.productNames();
     await app.inventory.openProductByName(PRODUCTS.backpack.name);
@@ -212,7 +215,7 @@ test.describe('TC-02 | Inventory / Products', () => {
   });
 
   // TC-02.22 — cart ঘুরে Continue Shopping দিয়ে ফিরলেও filter থাকা উচিত
-  test('TC-02.22 | Defect check: the sort choice should survive Continue Shopping', async () => {
+  test.fail('TC-02.22 | Defect check: the sort choice should survive Continue Shopping', async () => {
     await app.inventory.sortBy('za');
     const before = await app.inventory.productNames();
     await app.inventory.openCart();
@@ -224,7 +227,7 @@ test.describe('TC-02 | Inventory / Products', () => {
   });
 
   // TC-02.23 — reload করলেও filter-এর পছন্দ থাকা উচিত
-  test('TC-02.23 | Defect check: the sort choice should survive a page reload', async ({ page }) => {
+  test.fail('TC-02.23 | Defect check: the sort choice should survive a page reload', async ({ page }) => {
     await app.inventory.sortBy('lohi');
     const before = await app.inventory.productNames();
     await page.reload();

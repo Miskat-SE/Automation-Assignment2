@@ -286,7 +286,13 @@ npm run report:build     # custom TR-*.html report আবার তৈরি ক
 
 শুধু Chromium-এ চলে — **১৮১টি run**, সময় লাগে প্রায় **২.৫ মিনিট** (৬ worker)।
 Fail করা ২৬টি case-এর সবই defect check (TC-06.7 সহ, যেটি Negative হিসেবে লেখা): এগুলো আসল application defect, script-এর ভুল নয়।
-`visual_user`-এর দাম random, তাই TC-12.10 কোনো run-এ pass আবার কোনো run-এ fail করে।
+এই ২৬টি case-এ **`test.fail()`** দেওয়া আছে — মানে defect থাকা অবস্থায় fail করাটাই "expected"। তাই
+Playwright-এর হিসাবে run-টি সবুজ (181 expected, 0 unexpected), CI-ও সবুজ থাকে, আর report-এ এগুলো "Failed" হিসেবেই
+defect-সহ দেখায়। কোনো defect fix হলে সেই test pass করবে এবং Playwright "expected to fail, but passed" বলে লাল করবে —
+তখন ওই test থেকে `test.fail()` সরিয়ে সাধারণ `test()` করে দিতে হবে।
+
+TC-12.10 (All Items-এ ফিরলে দাম বদলায় কিনা) ১২-০৬ তারিখে fail করত, কিন্তু ১২-২৩ থেকে প্রতিটি run-এ pass করছে —
+ওই defect আর reproduce হয় না, তাই এতে `test.fail()` নেই। Reload-এ দাম বদলানো (TC-12.11) এখনো আছে।
 
 **বাদ দেওয়া case (redundant বা অনির্ভরযোগ্য):** TC-01.18 (= TC-06.5), TC-01.22 / 01.23 (= TC-11.1 / 12.1),
 TC-02.15 (= TC-06.6), TC-04.6 (= TC-05.18), TC-06.21 (বাইরের site 403 দেয় — environment-নির্ভর; href TC-06.4 দেখে),
@@ -384,23 +390,17 @@ assertion, POM, timeout) English-এ, ব্যাখ্যা বাংলা�
 ## 9. চালানোর সময় যেগুলো মনে রাখতে হবে
 
 1. **Internet লাগবে** — SauceDemo একটা live public site, কোনো local server নেই।
-2. **তিনটি browser মিলিয়ে ৩৪৮টি test** চলে, তাই পুরো run-এ কয়েক মিনিট লাগে।
-   দ্রুত feedback চাইলে `--project=chromium` দিন।
-3. **কিছু test fail করবে — এটাই expected, setup ভাঙেনি।**
-   TC-09 (problem_user), TC-11 (error_user), TC-12 (visual_user) — এই তিনটি
-   defect hunting suite, সেখানে fail মানেই defect। এর বাইরে `standard_user`-এও
-   কয়েকটি defect ধরা পড়েছে: TC-06.7 (Reset App State), TC-06.19 ও TC-06.20
-   (Lazy Load catalog-এর শেষ নেই, একই product বারবার আসে)।
-   সঠিক সংখ্যা report-এ আছে। শুধু functional suite চালাতে:
-   `npx playwright test TEST-CASES/0[1-8]*`
-4. **TC-12.12 (price format) ইচ্ছাকৃতভাবে intermittent** — `visual_user`-এর দাম
-   random বলে কখনো `$23.2` আসে, কখনো আসে না। তাই পাঁচ বার load করে ৩০টি দাম
-   জমিয়ে পরীক্ষা করা হয়; তবু কোনো run-এ ধরা না পড়তে পারে। এটি test-এর দুর্বলতা নয়,
-   defect-টার স্বভাব।
-   ওই account-এ SauceDemo ইচ্ছাকৃতভাবে bug রেখেছে। Test গুলো *সঠিক* behavior
-   assert করে, তাই যেগুলো fail করে সেগুলোই আসল defect — report-এ defect হিসেবে তোলা আছে।
-4. **TC-06.7-ও fail করে** — Reset App State করলে cart badge মুছে যায় কিন্তু button
-   "Remove"-ই থেকে যায়। এটাও আসল defect।
+2. **শুধু Chromium-এ ১৮১টি test** চলে — পুরো run-এ প্রায় ২.৫ মিনিট লাগে।
+3. **২৬টি test "expected failure" (`test.fail()`)** — এগুলো জানা defect, fail করাই প্রত্যাশিত,
+   Playwright expected failure-কেও passed হিসেবে গোনে, তাই run-এর শেষে `181 passed` দেখায় আর exit code 0 দেয়।
+   কোন ২৬টি আসলে defect ধরেছে, তা custom report-এ "Failed" হিসেবে আলাদা করে দেখা যায়।
+   TC-09 (problem_user), TC-11 (error_user), TC-12 (visual_user) ছাড়াও `standard_user`-এ
+   TC-02.21–02.23 (sort মনে থাকে না), TC-06.7 (Reset App State), TC-06.19 ও TC-06.20 (Lazy Load-এর শেষ নেই),
+   আর TC-08.11 (cookie দিয়ে login এড়ানো), TC-14.6 (glitch user ধীর), TC-15.6 (h1 নেই)।
+   কোনো test "expected to fail, but passed" দেখালে বুঝবেন সেই defect fix হয়েছে — `test.fail()` সরিয়ে দিন।
+4. **TC-12.12 (price format)** — `visual_user`-এর দাম random বলে কখনো `$23.2` আসে, কখনো আসে না।
+   তাই সর্বোচ্চ ১৫ বার load করে (৯০টি দাম) দেখা হয়, প্রথম ভাঙা দাম পেলেই থামে — এতে
+   expected failure হিসেবে test-টি নির্ভরযোগ্য থাকে।
 5. `performance_glitch_user` ইচ্ছে করেই ধীর, তাই config-এ test timeout **60s** আর
    expect timeout **10s** রাখা হয়েছে।
 6. Fail হলে **screenshot + video** আপনাআপনি save হয় `test-results/` ফোল্ডারে,

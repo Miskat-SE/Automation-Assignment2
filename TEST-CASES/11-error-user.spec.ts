@@ -9,6 +9,9 @@ import { App, USERS, PRODUCTS, CHECKOUT, TOTAL_PRODUCTS } from '../src';
  * যেগুলো fail করে সেগুলোই আসল defect।
  */
 test.describe('TC-11 | error_user defect checks', () => {
+  // test.fail() = জানা defect, এখনো আছে বলে test fail করাই প্রত্যাশিত (CI সবুজ থাকে)।
+  // Defect fix হলে test pass করবে, Playwright সেটাকে "expected to fail, but passed" বলে
+  // লাল করবে — তখন test.fail() সরিয়ে সাধারণ test() করে দিতে হবে।
   let app: App;
 
   test.beforeEach(async ({ page }) => {
@@ -51,7 +54,7 @@ test.describe('TC-11 | error_user defect checks', () => {
   });
 
   // TC-11.5 — Remove button cart থেকে item সরানো উচিত
-  test('TC-11.5 | Defect check: Remove should take the item out of the cart', async () => {
+  test.fail('TC-11.5 | Defect check: Remove should take the item out of the cart', async () => {
     await app.inventory.addItemToCart(PRODUCTS.backpack.name);
     await expect(app.inventory.cartBadge).toHaveText('1');
     await app.inventory.removeItemFromCart(PRODUCTS.backpack.name);
@@ -60,14 +63,14 @@ test.describe('TC-11 | error_user defect checks', () => {
   });
 
   // TC-11.6 — sorting কাজ করা উচিত
-  test('TC-11.6 | Defect check: sorting Z to A should reorder the list', async () => {
+  test.fail('TC-11.6 | Defect check: sorting Z to A should reorder the list', async () => {
     await app.inventory.sortBy('za');
     const names = await app.inventory.productNames();
     expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a)));
   });
 
   // TC-11.7 — checkout-এর Last Name field টাইপ করা text রাখা উচিত
-  test('TC-11.7 | Defect check: the checkout Last Name field should keep typed text', async () => {
+  test.fail('TC-11.7 | Defect check: the checkout Last Name field should keep typed text', async () => {
     await app.inventory.addItemToCart(PRODUCTS.backpack.name);
     await app.inventory.openCart();
     await app.cart.checkout();
@@ -76,7 +79,7 @@ test.describe('TC-11 | error_user defect checks', () => {
   });
 
   // TC-11.8 — Finish চাপলে order complete হওয়া উচিত
-  test('TC-11.8 | Defect check: Finish should complete the order', async () => {
+  test.fail('TC-11.8 | Defect check: Finish should complete the order', async () => {
     await app.inventory.addItemToCart(PRODUCTS.bikeLight.name);
     await app.inventory.openCart();
     await app.cart.checkout();

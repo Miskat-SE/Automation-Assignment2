@@ -7,6 +7,9 @@ import { App, PROTECTED_ROUTES, USERS, SESSION_COOKIE } from '../src';
  * SauceDemo-তে কিছু route guard নেই, সেগুলো defect হিসেবে report করা হয়েছে।
  */
 test.describe('TC-08 | Session & Access Control', () => {
+  // test.fail() = জানা defect, এখনো আছে বলে test fail করাই প্রত্যাশিত (CI সবুজ থাকে)।
+  // Defect fix হলে test pass করবে, Playwright সেটাকে "expected to fail, but passed" বলে
+  // লাল করবে — তখন test.fail() সরিয়ে সাধারণ test() করে দিতে হবে।
   let app: App;
 
   test.beforeEach(async ({ page }) => {
@@ -93,7 +96,7 @@ test.describe('TC-08 | Session & Access Control', () => {
   });
 
   // TC-08.11 — Defect check: password না দিয়ে শুধু cookie বসিয়ে login এড়ানো উচিত নয়
-  test('TC-08.11 | Defect check: a hand-made session cookie should not bypass the login', async ({ page, context }) => {
+  test.fail('TC-08.11 | Defect check: a hand-made session cookie should not bypass the login', async ({ page, context }) => {
     // Session-এর প্রমাণ শুধু username — কোনো token বা signature নেই
     await context.addCookies([{ name: SESSION_COOKIE, value: USERS.standard.username, url: 'https://www.saucedemo.com' }]);
     await page.goto('/inventory.html');

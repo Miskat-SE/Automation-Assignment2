@@ -185,7 +185,7 @@ export const META = {
   'TC-12.8': { sev: 'Critical', pre: 'visual_user signed in', data: 'Bike Light, buyer Jannatul Miskat, postal 1207', exp: [['Order', 'completes']], act: [['Order', 'completes — the funnel itself is intact']] },
   'TC-12.9': { sev: 'Critical', pre: 'visual_user signed in', data: 'Backpack: the price on the product card against the price in the cart', exp: [['Cart price', 'the same as the catalog price, $29.99']], act: [['Product card', '$67.48 — a different number on every load'], ['Cart', '$29.99 — the real price']] },
 
-  'TC-12.10': { sev: 'Critical', pre: 'visual_user signed in', data: 'prices read, All Items pressed, prices read again', exp: [['Prices', 'identical before and after']], act: [['Prices', 'all six are different numbers after the navigation']] },
+  'TC-12.10': { sev: 'Critical', pre: 'visual_user signed in', data: 'prices read, All Items pressed, prices read again', exp: [['Prices', 'identical before and after']], act: [['Prices', 'identical before and after (the 2026-12-06 defect no longer reproduces)']] },
   'TC-12.11': { sev: 'Critical', pre: 'visual_user signed in', data: 'prices read, page reloaded, prices read again', exp: [['Prices', 'identical before and after']], act: [['Prices', 'a fresh random set on every load']] },
   'TC-12.12': { sev: 'Medium', pre: 'visual_user signed in', data: 'the prices from five consecutive loads, 30 values in all', exp: [['Format', 'every price as $0.00, two decimals']], act: [['Format', 'values such as $23.2 and $43.6 appear — one decimal place']] },
   'TC-12.13': { sev: 'High', pre: 'visual_user signed in', data: 'the cart icon against the header and the sort dropdown', exp: [['Cart icon', 'right half of the header'], ['Overlap with the sort dropdown', 'none']], act: [['Cart icon', 'moved to x≈1034, y≈39 — standard_user has it at x≈1220, y≈10'], ['Overlap with the sort dropdown', 'yes, the two sit on top of each other']] },
@@ -247,7 +247,6 @@ export const DEFECT_OF = {
   'TC-12.3': 'DEF-2026-12-06-visual-user-wrong-prices-on-product-list',
   'TC-12.9': 'DEF-2026-12-06-visual-user-wrong-prices-on-product-list',
   'TC-12.4': 'DEF-2026-12-06-visual-user-backpack-404-image',
-  'TC-12.10': 'DEF-2026-12-06-visual-user-prices-regenerate-on-every-load',
   'TC-12.11': 'DEF-2026-12-06-visual-user-prices-regenerate-on-every-load',
   'TC-12.12': 'DEF-2026-12-06-visual-user-price-missing-second-decimal',
   'TC-12.13': 'DEF-2026-12-06-visual-user-cart-icon-overlaps-sort-dropdown',

@@ -8,6 +8,9 @@ import { App, USERS, PRODUCTS, CHECKOUT, TOTAL_PRODUCTS } from '../src';
  * তাই image আর price-এর মতো displayed data ধরে ধরে যাচাই করা হয়েছে।
  */
 test.describe('TC-12 | visual_user defect checks', () => {
+  // test.fail() = জানা defect, এখনো আছে বলে test fail করাই প্রত্যাশিত (CI সবুজ থাকে)।
+  // Defect fix হলে test pass করবে, Playwright সেটাকে "expected to fail, but passed" বলে
+  // লাল করবে — তখন test.fail() সরিয়ে সাধারণ test() করে দিতে হবে।
   let app: App;
 
   test.beforeEach(async ({ page }) => {
@@ -33,7 +36,7 @@ test.describe('TC-12 | visual_user defect checks', () => {
   });
 
   // TC-12.3 — প্রতিটি product-এর price catalog-এর সাথে মেলা উচিত
-  test('TC-12.3 | Defect check: every price should match the catalog', async () => {
+  test.fail('TC-12.3 | Defect check: every price should match the catalog', async () => {
     const wrong: string[] = [];
     for (const product of Object.values(PRODUCTS)) {
       const shown = (await app.inventory.itemCard(product.name).locator('.inventory_item_price').innerText()).trim();
@@ -44,7 +47,7 @@ test.describe('TC-12 | visual_user defect checks', () => {
   });
 
   // TC-12.4 — কোনো product-এর image 404 placeholder হওয়া উচিত নয়
-  test('TC-12.4 | Defect check: no product should fall back to the 404 image', async () => {
+  test.fail('TC-12.4 | Defect check: no product should fall back to the 404 image', async () => {
     const broken = await app.inventory.items.evaluateAll((cards) =>
       cards
         .map((c) => ({
@@ -92,7 +95,7 @@ test.describe('TC-12 | visual_user defect checks', () => {
   });
 
   // TC-12.9 — cart page-এর দাম inventory page-এর দামের সাথে মিলতে হবে
-  test('TC-12.9 | Defect check: the cart price should match the catalog price', async () => {
+  test.fail('TC-12.9 | Defect check: the cart price should match the catalog price', async () => {
     const shownOnInventory = (await app.inventory.itemCard(PRODUCTS.backpack.name)
       .locator('.inventory_item_price').innerText()).trim();
     await app.inventory.addItemToCart(PRODUCTS.backpack.name);
@@ -115,7 +118,7 @@ test.describe('TC-12 | visual_user defect checks', () => {
   });
 
   // TC-12.11 — reload করলেও দাম একই থাকা উচিত
-  test('TC-12.11 | Defect check: prices should survive a page reload', async ({ page }) => {
+  test.fail('TC-12.11 | Defect check: prices should survive a page reload', async ({ page }) => {
     const before = await app.inventory.productPrices();
     await page.reload();
     await app.inventory.expectLoaded();
@@ -123,22 +126,25 @@ test.describe('TC-12 | visual_user defect checks', () => {
   });
 
   // TC-12.12 — দাম দুই দশমিক সহ হওয়া উচিত
-  test('TC-12.12 | Defect check: every price should be formatted with two decimals', async ({ page }) => {
-    // দাম যেহেতু প্রতিবার random, একবার দেখে বলা যায় না —
-    // তাই পাঁচ বার load করে মোট ৩০টি দাম জমিয়ে পরীক্ষা করা হয়।
+  test.fail('TC-12.12 | Defect check: every price should be formatted with two decimals', async ({ page }) => {
+    // দাম যেহেতু প্রতিবার random (প্রায় ১৩% দাম ভাঙা আসে), একবার দেখে বলা যায় না —
+    // তাই সর্বোচ্চ ১৫ বার load করে (৯০টি দাম) দেখা হয়, প্রথম ভাঙা দাম পেলেই থামে।
+    // ৫ load-এ না-ধরার সম্ভাবনা ছিল ~১.৫%; ১৫ load-এ তা কার্যত শূন্য, তাই test.fail() নির্ভরযোগ্য।
     const malformed: string[] = [];
-    for (let load = 0; load < 5; load++) {
+    for (let load = 0; load < 15 && malformed.length === 0; load++) {
+      if (load > 0) {
+        await page.reload();
+        await app.inventory.expectLoaded();
+      }
       const prices = (await app.inventory.itemPrices.allTextContents()).map((p) => p.trim());
       malformed.push(...prices.filter((p) => !/^\$\d+\.\d{2}$/.test(p)));
-      await page.reload();
-      await app.inventory.expectLoaded();
     }
     // "$23.2" এর মতো এক দশমিকের দাম দেখতে ভাঙা লাগে আর ভুল বোঝায়
     expect(malformed, `format ভাঙা: ${[...new Set(malformed)].join(', ')}`).toEqual([]);
   });
 
   // TC-12.13 — cart icon header-এর ডান পাশে, sort dropdown-এর উপর নয়
-  test('TC-12.13 | Defect check: the cart icon should not overlap the sort dropdown', async ({ page }) => {
+  test.fail('TC-12.13 | Defect check: the cart icon should not overlap the sort dropdown', async ({ page }) => {
     const cart = await app.inventory.cartLink.boundingBox();
     const header = await page.locator('#header_container').boundingBox();
     expect(cart).not.toBeNull();
@@ -151,7 +157,7 @@ test.describe('TC-12 | visual_user defect checks', () => {
   });
 
   // TC-12.14 — যে দাম দেখানো হয়েছে, bill-ও সেই দামেই হওয়া উচিত
-  test('TC-12.14 | Defect check: the checkout should charge the price that was shown', async () => {
+  test.fail('TC-12.14 | Defect check: the checkout should charge the price that was shown', async () => {
     const shown = (
       await app.inventory.itemCard(PRODUCTS.backpack.name).locator('.inventory_item_price').innerText()
     ).trim();

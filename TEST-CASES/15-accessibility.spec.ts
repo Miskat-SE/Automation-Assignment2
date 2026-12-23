@@ -18,6 +18,9 @@ async function blockingViolations(page: Page, label: string): Promise<string[]> 
 }
 
 test.describe('TC-15 | Accessibility', () => {
+  // test.fail() = জানা defect, এখনো আছে বলে test fail করাই প্রত্যাশিত (CI সবুজ থাকে)।
+  // Defect fix হলে test pass করবে, Playwright সেটাকে "expected to fail, but passed" বলে
+  // লাল করবে — তখন test.fail() সরিয়ে সাধারণ test() করে দিতে হবে।
   let app: App;
 
   test.beforeEach(async ({ page }) => {
@@ -90,7 +93,7 @@ test.describe('TC-15 | Accessibility', () => {
   });
 
   // TC-15.6 — Defect check: প্রতিটি page-এ একটি level-one heading (h1) থাকা উচিত
-  test('TC-15.6 | Defect check: every page should have a level-one heading', async ({ page }) => {
+  test.fail('TC-15.6 | Defect check: every page should have a level-one heading', async ({ page }) => {
     // Screen reader user h1 দিয়ে page-এর মূল বিষয় খোঁজে (axe rule page-has-heading-one)
     const missing: string[] = [];
     await app.login.goto();

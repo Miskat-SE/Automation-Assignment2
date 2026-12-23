@@ -7,6 +7,9 @@ import { App, PRODUCTS, MENU_ITEMS, DYNAMIC_CATALOG_ITEMS, DYNAMIC_CATALOG_PAGES
  * আর menu open/close behavior এখানে যাচাই করা হয়।
  */
 test.describe('TC-06 | Navigation Menu', () => {
+  // test.fail() = জানা defect, এখনো আছে বলে test fail করাই প্রত্যাশিত (CI সবুজ থাকে)।
+  // Defect fix হলে test pass করবে, Playwright সেটাকে "expected to fail, but passed" বলে
+  // লাল করবে — তখন test.fail() সরিয়ে সাধারণ test() করে দিতে হবে।
   let app: App;
 
   test.beforeEach(async ({ page }) => {
@@ -70,7 +73,7 @@ test.describe('TC-06 | Navigation Menu', () => {
   });
 
   // TC-06.7 — Negative: Reset App State-এর পরেও button Remove-ই থেকে যায় (defect)
-  test('TC-06.7 | Negative: after Reset App State the button still reads Remove', async () => {
+  test.fail('TC-06.7 | Negative: after Reset App State the button still reads Remove', async () => {
     await app.inventory.addItemToCart(PRODUCTS.backpack.name);
     await app.inventory.openMenu();
     await app.inventory.resetAppStateLink.click();
@@ -227,7 +230,7 @@ test.describe('TC-06 | Navigation Menu', () => {
     expect(await app.dynamicCatalog.cardCount()).toBeGreaterThan(cardsBefore);
   });
   // TC-06.19 — Lazy Load catalog-এ একই product বারবার আসা উচিত নয়
-  test('TC-06.19 | Defect check: the Lazy Load catalog should not repeat the same product', async () => {
+  test.fail('TC-06.19 | Defect check: the Lazy Load catalog should not repeat the same product', async () => {
     await app.inventory.openMenu();
     await app.inventory.openDynamicCatalog();
     await app.inventory.lazyLoadLink.click();
@@ -241,7 +244,7 @@ test.describe('TC-06 | Navigation Menu', () => {
   });
 
   // TC-06.20 — scroll করতে করতে catalog-এর শেষ পাওয়া উচিত
-  test('TC-06.20 | Defect check: the Lazy Load catalog should reach an end', async () => {
+  test.fail('TC-06.20 | Defect check: the Lazy Load catalog should reach an end', async () => {
     test.setTimeout(120_000);
     await app.inventory.openMenu();
     await app.inventory.openDynamicCatalog();

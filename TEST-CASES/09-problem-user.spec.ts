@@ -8,6 +8,9 @@ import { App, USERS, PRODUCTS, CHECKOUT } from '../src';
  * সেগুলোই আসল defect — report-এ defect হিসেবে তোলা হয়েছে।
  */
 test.describe('TC-09 | problem_user defect checks', () => {
+  // test.fail() = জানা defect, এখনো আছে বলে test fail করাই প্রত্যাশিত (CI সবুজ থাকে)।
+  // Defect fix হলে test pass করবে, Playwright সেটাকে "expected to fail, but passed" বলে
+  // লাল করবে — তখন test.fail() সরিয়ে সাধারণ test() করে দিতে হবে।
   let app: App;
 
   test.beforeEach(async ({ page }) => {
@@ -29,7 +32,7 @@ test.describe('TC-09 | problem_user defect checks', () => {
   });
 
   // TC-09.2 — প্রতিটি product-এর image আলাদা হওয়া উচিত
-  test('TC-09.2 | Defect check: every product image should be distinct', async () => {
+  test.fail('TC-09.2 | Defect check: every product image should be distinct', async () => {
     const sources = await app.inventory.itemImages.evaluateAll((imgs) =>
       imgs.map((img) => (img as HTMLImageElement).getAttribute('src')),
     );
@@ -39,7 +42,7 @@ test.describe('TC-09 | problem_user defect checks', () => {
   });
 
   // TC-09.3 — Remove button cart থেকে item সরানো উচিত
-  test('TC-09.3 | Defect check: Remove should take the item out of the cart', async () => {
+  test.fail('TC-09.3 | Defect check: Remove should take the item out of the cart', async () => {
     await app.inventory.addItemToCart(PRODUCTS.backpack.name);
     await expect(app.inventory.cartBadge).toHaveText('1');
     await app.inventory.removeItemFromCart(PRODUCTS.backpack.name);
@@ -48,14 +51,14 @@ test.describe('TC-09 | problem_user defect checks', () => {
   });
 
   // TC-09.4 — Sorting (Z to A) problem_user-এর জন্যও কাজ করা উচিত
-  test('TC-09.4 | Defect check: sorting Z to A should work for problem_user too', async () => {
+  test.fail('TC-09.4 | Defect check: sorting Z to A should work for problem_user too', async () => {
     await app.inventory.sortBy('za');
     const names = await app.inventory.productNames();
     expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a)));
   });
 
   // TC-09.5 — Checkout-এর Last Name field টাইপ করা text রাখা উচিত
-  test('TC-09.5 | Defect check: the checkout Last Name field should keep typed text', async () => {
+  test.fail('TC-09.5 | Defect check: the checkout Last Name field should keep typed text', async () => {
     await app.inventory.addItemToCart(PRODUCTS.backpack.name);
     await app.inventory.openCart();
     await app.cart.checkout();
@@ -65,7 +68,7 @@ test.describe('TC-09 | problem_user defect checks', () => {
   });
 
   // TC-09.6 — problem_user-ও order শেষ করতে পারা উচিত
-  test('TC-09.6 | Defect check: problem_user should be able to finish an order', async () => {
+  test.fail('TC-09.6 | Defect check: problem_user should be able to finish an order', async () => {
     await app.inventory.addItemToCart(PRODUCTS.bikeLight.name);
     await app.inventory.openCart();
     await app.cart.checkout();
@@ -76,7 +79,7 @@ test.describe('TC-09 | problem_user defect checks', () => {
   });
 
   // TC-09.7 — product details page-এ সঠিক product-ই খোলা উচিত
-  test('TC-09.7 | Defect check: the details page should open the product that was clicked', async () => {
+  test.fail('TC-09.7 | Defect check: the details page should open the product that was clicked', async () => {
     await app.inventory.openProductByName(PRODUCTS.onesie.name);
     await app.details.expectLoaded();
     await expect(app.details.name).toHaveText(PRODUCTS.onesie.name);

@@ -1,0 +1,32 @@
+{
+  "name": "automation-assignment2",
+  "version": "1.0.0",
+  "description": "SauceDemo (Swag Labs) functional automation — Playwright + POM. Tester: Jannatul Miskat Chowdhury",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:headed": "playwright test --headed --workers=1",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:login": "playwright test TEST-CASES/01-login.spec.ts",
+    "test:positive": "playwright test -g Positive",
+    "test:negative": "playwright test -g Negative",
+    "test:boundary": "playwright test -g Boundary",
+    "test:record": "playwright codegen https://www.saucedemo.com/ --target=playwright-test",
+    "test:replay": "playwright test TEST-CASES/10-record-and-replay.spec.ts --headed --workers=1",
+    "test:failed": "playwright test --last-failed",
+    "report": "playwright show-report TEST-REPORT/playwright-report",
+    "report:build": "node tools/generate-report.mjs",
+    "test:report": "playwright test; node tools/generate-report.mjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}

@@ -4,8 +4,7 @@
       "/Users/shawkatimranrumi/.nvm/versions/node/v24.16.0/bin/node",
       "/Users/shawkatimranrumi/Documents/miskat/Automation-Assignment2/node_modules/.bin/playwright",
       "test",
-      "--list",
-      "--headed"
+      "--list"
     ],
     "configFile": "/Users/shawkatimranrumi/Documents/miskat/Automation-Assignment2/playwright.config.ts",
     "rootDir": "/Users/shawkatimranrumi/Documents/miskat/Automation-Assignment2/TEST-CASES",
@@ -85,25 +84,17 @@
           "video": "retain-on-failure",
           "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
           "viewport": {
-            "width": 1470,
-            "height": 956
+            "width": 1280,
+            "height": 720
           },
           "screen": {
-            "width": 1470,
-            "height": 956
+            "width": 1920,
+            "height": 1080
           },
           "deviceScaleFactor": 1,
           "isMobile": false,
           "hasTouch": false,
-          "defaultBrowserType": "chromium",
-          "launchOptions": {
-            "args": [
-              "--start-maximized",
-              "--window-position=0,0",
-              "--window-size=1470,956"
-            ]
-          },
-          "headless": false
+          "defaultBrowserType": "chromium"
         },
         "dependencies": [],
         "ignoreSnapshots": false,
@@ -129,26 +120,17 @@
           "video": "retain-on-failure",
           "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
           "viewport": {
-            "width": 1470,
-            "height": 956
+            "width": 1280,
+            "height": 720
           },
           "screen": {
-            "width": 1470,
-            "height": 956
+            "width": 1920,
+            "height": 1080
           },
           "deviceScaleFactor": 1,
           "isMobile": false,
           "hasTouch": false,
-          "defaultBrowserType": "firefox",
-          "launchOptions": {
-            "args": [
-              "-width",
-              "1470",
-              "-height",
-              "956"
-            ]
-          },
-          "headless": false
+          "defaultBrowserType": "firefox"
         },
         "dependencies": [],
         "ignoreSnapshots": false,
@@ -174,21 +156,17 @@
           "video": "retain-on-failure",
           "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
           "viewport": {
-            "width": 1470,
-            "height": 956
+            "width": 1280,
+            "height": 720
           },
           "screen": {
-            "width": 1470,
-            "height": 956
+            "width": 1792,
+            "height": 1120
           },
           "deviceScaleFactor": 2,
           "isMobile": false,
           "hasTouch": false,
-          "defaultBrowserType": "webkit",
-          "launchOptions": {
-            "args": []
-          },
-          "headless": false
+          "defaultBrowserType": "webkit"
         },
         "dependencies": [],
         "ignoreSnapshots": false,
@@ -888,44 +866,6 @@
               "column": 3
             },
             {
-              "title": "TC-01.18 | Positive: logout returns the user to the login page",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [],
-                  "status": "skipped"
-                }
-              ],
-              "id": "29ac412fd126331721f5-8fd531daabaca46cba21",
-              "file": "01-login.spec.ts",
-              "line": 146,
-              "column": 3
-            },
-            {
               "title": "TC-01.19 | Negative: the back button cannot restore a logged out session",
               "ok": true,
               "tags": [],
@@ -960,45 +900,7 @@
               ],
               "id": "29ac412fd126331721f5-0f316ad635e46fe8ff68",
               "file": "01-login.spec.ts",
-              "line": 155,
-              "column": 3
-            },
-            {
-              "title": "TC-01.20 | Boundary: performance_glitch_user still signs in, only slower",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [],
-                  "status": "skipped"
-                }
-              ],
-              "id": "29ac412fd126331721f5-5f23b8877665498cadda",
-              "file": "01-login.spec.ts",
-              "line": 165,
+              "line": 146,
               "column": 3
             },
             {
@@ -1036,11 +938,11 @@
               ],
               "id": "29ac412fd126331721f5-23205e45eaccec46a845",
               "file": "01-login.spec.ts",
-              "line": 175,
+              "line": 155,
               "column": 3
             },
             {
-              "title": "TC-01.22 | Positive: error_user can sign in",
+              "title": "TC-01.24 | Positive: pressing Enter in the password field signs in",
               "ok": true,
               "tags": [],
               "tests": [
@@ -1072,13 +974,13 @@
                   "status": "skipped"
                 }
               ],
-              "id": "29ac412fd126331721f5-4c7487a9942e74d3f8a3",
+              "id": "29ac412fd126331721f5-63dc84ab02fba50deeb5",
               "file": "01-login.spec.ts",
-              "line": 185,
+              "line": 165,
               "column": 3
             },
             {
-              "title": "TC-01.23 | Positive: visual_user can sign in",
+              "title": "TC-01.25 | Negative: pressing Enter on an empty form shows the username error",
               "ok": true,
               "tags": [],
               "tests": [
@@ -1110,9 +1012,9 @@
                   "status": "skipped"
                 }
               ],
-              "id": "29ac412fd126331721f5-e9f2547cfcb244bda3e8",
+              "id": "29ac412fd126331721f5-207a628560fca34695f2",
               "file": "01-login.spec.ts",
-              "line": 192,
+              "line": 173,
               "column": 3
             }
           ]
@@ -1665,44 +1567,6 @@
               "column": 3
             },
             {
-              "title": "TC-02.15 | Positive: Reset App State empties the cart",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [],
-                  "status": "skipped"
-                }
-              ],
-              "id": "7366d7f641514f6d0ec8-57e63fcc07746c88df55",
-              "file": "02-inventory.spec.ts",
-              "line": 149,
-              "column": 3
-            },
-            {
               "title": "TC-02.16 | Positive: the sort dropdown offers exactly four options",
               "ok": true,
               "tags": [],
@@ -1737,7 +1601,7 @@
               ],
               "id": "7366d7f641514f6d0ec8-786bfcc6689fddb476bb",
               "file": "02-inventory.spec.ts",
-              "line": 157,
+              "line": 149,
               "column": 3
             },
             {
@@ -1775,7 +1639,7 @@
               ],
               "id": "7366d7f641514f6d0ec8-8814271ebe99f12ae0a2",
               "file": "02-inventory.spec.ts",
-              "line": 167,
+              "line": 159,
               "column": 3
             },
             {
@@ -1813,7 +1677,7 @@
               ],
               "id": "7366d7f641514f6d0ec8-307ec278ec433d82f20c",
               "file": "02-inventory.spec.ts",
-              "line": 185,
+              "line": 177,
               "column": 3
             },
             {
@@ -1851,7 +1715,7 @@
               ],
               "id": "7366d7f641514f6d0ec8-7f03bd945ea5bef5ec44",
               "file": "02-inventory.spec.ts",
-              "line": 193,
+              "line": 185,
               "column": 3
             },
             {
@@ -1889,7 +1753,7 @@
               ],
               "id": "7366d7f641514f6d0ec8-4a5ed958ee493f94cce0",
               "file": "02-inventory.spec.ts",
-              "line": 203,
+              "line": 195,
               "column": 3
             },
             {
@@ -1927,7 +1791,7 @@
               ],
               "id": "7366d7f641514f6d0ec8-12f02ab510a55db8d3a8",
               "file": "02-inventory.spec.ts",
-              "line": 210,
+              "line": 202,
               "column": 3
             },
             {
@@ -1965,7 +1829,7 @@
               ],
               "id": "7366d7f641514f6d0ec8-d1f5406451b4b1e3ed83",
               "file": "02-inventory.spec.ts",
-              "line": 223,
+              "line": 215,
               "column": 3
             },
             {
@@ -2003,7 +1867,7 @@
               ],
               "id": "7366d7f641514f6d0ec8-c8289c13d54f15a752d6",
               "file": "02-inventory.spec.ts",
-              "line": 235,
+              "line": 227,
               "column": 3
             },
             {
@@ -2041,7 +1905,7 @@
               ],
               "id": "7366d7f641514f6d0ec8-340811fac98416938b8f",
               "file": "02-inventory.spec.ts",
-              "line": 245,
+              "line": 237,
               "column": 3
             }
           ]
@@ -2649,44 +2513,6 @@
               "column": 3
             },
             {
-              "title": "TC-04.6 | Negative: checkout is reachable from an empty cart",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [],
-                  "status": "skipped"
-                }
-              ],
-              "id": "5f513903b8063c1b134f-6d82a5194928f89b5d8e",
-              "file": "04-cart.spec.ts",
-              "line": 70,
-              "column": 3
-            },
-            {
               "title": "TC-04.7 | Boundary (max): all six items fit in the cart",
               "ok": true,
               "tags": [],
@@ -2721,7 +2547,7 @@
               ],
               "id": "5f513903b8063c1b134f-28c00ef1ab855e39b969",
               "file": "04-cart.spec.ts",
-              "line": 78,
+              "line": 70,
               "column": 3
             },
             {
@@ -2759,7 +2585,7 @@
               ],
               "id": "5f513903b8063c1b134f-11c0c3db6caf7fcbdd64",
               "file": "04-cart.spec.ts",
-              "line": 85,
+              "line": 77,
               "column": 3
             },
             {
@@ -2797,7 +2623,7 @@
               ],
               "id": "5f513903b8063c1b134f-de58abe3db95ca7b64c0",
               "file": "04-cart.spec.ts",
-              "line": 94,
+              "line": 86,
               "column": 3
             },
             {
@@ -2835,7 +2661,7 @@
               ],
               "id": "5f513903b8063c1b134f-464b9cae0fb1220c588d",
               "file": "04-cart.spec.ts",
-              "line": 103,
+              "line": 95,
               "column": 3
             },
             {
@@ -2873,7 +2699,7 @@
               ],
               "id": "5f513903b8063c1b134f-1e0e487b05eaa9e4286d",
               "file": "04-cart.spec.ts",
-              "line": 113,
+              "line": 105,
               "column": 3
             },
             {
@@ -2911,7 +2737,7 @@
               ],
               "id": "5f513903b8063c1b134f-f0ae41091ee2d67a7f20",
               "file": "04-cart.spec.ts",
-              "line": 120,
+              "line": 112,
               "column": 3
             },
             {
@@ -2949,7 +2775,7 @@
               ],
               "id": "5f513903b8063c1b134f-95976a3814b03c2a18ac",
               "file": "04-cart.spec.ts",
-              "line": 129,
+              "line": 121,
               "column": 3
             }
           ]
@@ -3689,6 +3515,44 @@
               "id": "d86ddf78af31f4d55a78-46eaba4384af2da3afb3",
               "file": "05-checkout.spec.ts",
               "line": 195,
+              "column": 3
+            },
+            {
+              "title": "TC-05.20 | Positive: the overview shows the payment card and the shipping method",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d86ddf78af31f4d55a78-b189d37b995037fae130",
+              "file": "05-checkout.spec.ts",
+              "line": 204,
               "column": 3
             }
           ]
@@ -4467,44 +4331,6 @@
               "file": "06-navigation-menu.spec.ts",
               "line": 244,
               "column": 3
-            },
-            {
-              "title": "TC-06.21 | Defect check: the About link should open the Sauce Labs site",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [],
-                  "status": "skipped"
-                }
-              ],
-              "id": "7e70d5e1a29e3df6550d-4c76d25d4306832cd571",
-              "file": "06-navigation-menu.spec.ts",
-              "line": 263,
-              "column": 3
             }
           ]
         }
@@ -4807,82 +4633,6 @@
           "column": 6,
           "specs": [
             {
-              "title": "TC-08.1 | Negative: /inventory.html is blocked without a login",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [],
-                  "status": "skipped"
-                }
-              ],
-              "id": "841ade7794c494fea0ce-01e134684fbab4a86fd8",
-              "file": "08-session-security.spec.ts",
-              "line": 26,
-              "column": 3
-            },
-            {
-              "title": "TC-08.2 | Negative: /cart.html is blocked without a login",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "firefox",
-                  "projectName": "firefox",
-                  "results": [],
-                  "status": "skipped"
-                },
-                {
-                  "timeout": 60000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "webkit",
-                  "projectName": "webkit",
-                  "results": [],
-                  "status": "skipped"
-                }
-              ],
-              "id": "841ade7794c494fea0ce-13ec9543eb70acf7b498",
-              "file": "08-session-security.spec.ts",
-              "line": 33,
-              "column": 3
-            },
-            {
               "title": "TC-08.3 | Negative: every protected route is guarded",
               "ok": true,
               "tags": [],
@@ -4917,7 +4667,7 @@
               ],
               "id": "841ade7794c494fea0ce-2f4c0d834b007bc4eb41",
               "file": "08-session-security.spec.ts",
-              "line": 39,
+              "line": 26,
               "column": 3
             },
             {
@@ -4955,7 +4705,7 @@
               ],
               "id": "841ade7794c494fea0ce-d58b902bf6d32736c857",
               "file": "08-session-security.spec.ts",
-              "line": 55,
+              "line": 44,
               "column": 3
             },
             {
@@ -4993,7 +4743,7 @@
               ],
               "id": "841ade7794c494fea0ce-ccac9bfd22e849990a5b",
               "file": "08-session-security.spec.ts",
-              "line": 63,
+              "line": 52,
               "column": 3
             },
             {
@@ -5031,7 +4781,7 @@
               ],
               "id": "841ade7794c494fea0ce-8b4e19a45216b58a5a74",
               "file": "08-session-security.spec.ts",
-              "line": 73,
+              "line": 62,
               "column": 3
             },
             {
@@ -5069,11 +4819,11 @@
               ],
               "id": "841ade7794c494fea0ce-9d3c31f2177a337e8eb2",
               "file": "08-session-security.spec.ts",
-              "line": 82,
+              "line": 71,
               "column": 3
             },
             {
-              "title": "TC-08.8 | Positive: the cart data stays with the user account",
+              "title": "TC-08.9 | Positive: logout deletes the session cookie",
               "ok": true,
               "tags": [],
               "tests": [
@@ -5105,9 +4855,85 @@
                   "status": "skipped"
                 }
               ],
-              "id": "841ade7794c494fea0ce-e80b369e3c9299fd5a0b",
+              "id": "841ade7794c494fea0ce-e1feeff40c43a71fd4c4",
+              "file": "08-session-security.spec.ts",
+              "line": 78,
+              "column": 3
+            },
+            {
+              "title": "TC-08.10 | Negative: a session cookie with an unknown username is rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "841ade7794c494fea0ce-cf4bcd2ddabf82e547d5",
               "file": "08-session-security.spec.ts",
               "line": 89,
+              "column": 3
+            },
+            {
+              "title": "TC-08.11 | Defect check: a hand-made session cookie should not bypass the login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "841ade7794c494fea0ce-1c0e4938c8ad7872060c",
+              "file": "08-session-security.spec.ts",
+              "line": 96,
               "column": 3
             }
           ]
@@ -6832,14 +6658,736 @@
           ]
         }
       ]
+    },
+    {
+      "title": "14-performance.spec.ts",
+      "file": "14-performance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "TC-14 | Performance",
+          "file": "14-performance.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-14.1 | Positive: the login page loads within 3 seconds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4ebbc1b1f1fae76bb4e6-8bcec3c12c16f3577abc",
+              "file": "14-performance.spec.ts",
+              "line": 31,
+              "column": 3
+            },
+            {
+              "title": "TC-14.2 | Positive: standard_user reaches the Products page within 3 seconds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4ebbc1b1f1fae76bb4e6-d82403f18c8a4e38feec",
+              "file": "14-performance.spec.ts",
+              "line": 42,
+              "column": 3
+            },
+            {
+              "title": "TC-14.3 | Positive: every step of the order flow responds within 3 seconds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4ebbc1b1f1fae76bb4e6-b6ab853139a9cd52fe2d",
+              "file": "14-performance.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "TC-14.4 | Boundary: performance_glitch_user signs in within the 10 second ceiling",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4ebbc1b1f1fae76bb4e6-e997924dd0383578d920",
+              "file": "14-performance.spec.ts",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "TC-14.5 | Positive: performance_glitch_user can complete an order end to end",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4ebbc1b1f1fae76bb4e6-a7bbe367c1a663f22715",
+              "file": "14-performance.spec.ts",
+              "line": 74,
+              "column": 3
+            },
+            {
+              "title": "TC-14.6 | Defect check: performance_glitch_user should sign in as fast as standard_user",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "4ebbc1b1f1fae76bb4e6-c966e2d241ea3b0883ff",
+              "file": "14-performance.spec.ts",
+              "line": 82,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "15-accessibility.spec.ts",
+      "file": "15-accessibility.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "TC-15 | Accessibility",
+          "file": "15-accessibility.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-15.1 | Positive: the login page has no critical or serious WCAG violations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "af957dd86c2a0d21d449-1fa8c425aedbba7dfc9e",
+              "file": "15-accessibility.spec.ts",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "TC-15.2 | Positive: products, details and cart pages have no critical or serious violations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "af957dd86c2a0d21d449-efc1ae651f05f631cb92",
+              "file": "15-accessibility.spec.ts",
+              "line": 38,
+              "column": 3
+            },
+            {
+              "title": "TC-15.3 | Positive: the three checkout pages have no critical or serious violations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "af957dd86c2a0d21d449-fa5746b9844297dc7d5c",
+              "file": "15-accessibility.spec.ts",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "TC-15.4 | Positive: Tab moves through username, password and Login in order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "af957dd86c2a0d21d449-53fc90032c025bb2d8d6",
+              "file": "15-accessibility.spec.ts",
+              "line": 64,
+              "column": 3
+            },
+            {
+              "title": "TC-15.5 | Positive: a user can sign in and add a product with the keyboard only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "af957dd86c2a0d21d449-686566152c612a52f497",
+              "file": "15-accessibility.spec.ts",
+              "line": 76,
+              "column": 3
+            },
+            {
+              "title": "TC-15.6 | Defect check: every page should have a level-one heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [],
+                  "status": "skipped"
+                },
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "af957dd86c2a0d21d449-26e2b354f57d18de7f35",
+              "file": "15-accessibility.spec.ts",
+              "line": 93,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "16-responsive.spec.ts",
+      "file": "16-responsive.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "TC-16 | Responsive layout",
+          "file": "16-responsive.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "mobile (375 px)",
+              "file": "16-responsive.spec.ts",
+              "line": 33,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "TC-16.1 | Positive: products stack in one column with no horizontal scroll",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "firefox",
+                      "projectName": "firefox",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "webkit",
+                      "projectName": "webkit",
+                      "results": [],
+                      "status": "skipped"
+                    }
+                  ],
+                  "id": "b70d3b312b020aa17175-4d99e937512f0738bf3e",
+                  "file": "16-responsive.spec.ts",
+                  "line": 37,
+                  "column": 5
+                },
+                {
+                  "title": "TC-16.2 | Positive: the menu and the cart icon stay usable",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "firefox",
+                      "projectName": "firefox",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "webkit",
+                      "projectName": "webkit",
+                      "results": [],
+                      "status": "skipped"
+                    }
+                  ],
+                  "id": "b70d3b312b020aa17175-96ae33dbc8e3159e63d3",
+                  "file": "16-responsive.spec.ts",
+                  "line": 45,
+                  "column": 5
+                },
+                {
+                  "title": "TC-16.3 | Positive: an order can be completed end to end",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "firefox",
+                      "projectName": "firefox",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "webkit",
+                      "projectName": "webkit",
+                      "results": [],
+                      "status": "skipped"
+                    }
+                  ],
+                  "id": "b70d3b312b020aa17175-9aea0f6aa782d093a725",
+                  "file": "16-responsive.spec.ts",
+                  "line": 54,
+                  "column": 5
+                }
+              ]
+            },
+            {
+              "title": "smallest phone (320 px)",
+              "file": "16-responsive.spec.ts",
+              "line": 62,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "TC-16.4 | Boundary (min): login, products and cart fit a 320 px screen",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "firefox",
+                      "projectName": "firefox",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "webkit",
+                      "projectName": "webkit",
+                      "results": [],
+                      "status": "skipped"
+                    }
+                  ],
+                  "id": "b70d3b312b020aa17175-97dda0d66833543c7961",
+                  "file": "16-responsive.spec.ts",
+                  "line": 66,
+                  "column": 5
+                }
+              ]
+            },
+            {
+              "title": "desktop (1280 px)",
+              "file": "16-responsive.spec.ts",
+              "line": 79,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "TC-16.5 | Positive: products use more than one column on desktop",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "firefox",
+                      "projectName": "firefox",
+                      "results": [],
+                      "status": "skipped"
+                    },
+                    {
+                      "timeout": 60000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "webkit",
+                      "projectName": "webkit",
+                      "results": [],
+                      "status": "skipped"
+                    }
+                  ],
+                  "id": "b70d3b312b020aa17175-cef5af7a4829ab8d52e0",
+                  "file": "16-responsive.spec.ts",
+                  "line": 83,
+                  "column": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-23T15:24:27.225Z",
-    "duration": 60.519000000000005,
+    "startTime": "2026-12-23T15:32:16.946Z",
+    "duration": 367.6500000000001,
     "expected": 0,
-    "skipped": 504,
+    "skipped": 543,
     "unexpected": 0,
     "flaky": 0
   }

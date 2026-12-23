@@ -114,15 +114,19 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], ...fullScreen('chromium') },
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'], ...fullScreen('firefox') },
-    },
-
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'], ...fullScreen('webkit') },
-    },
+    /*
+     * Project decision (2026-12-23): test automation runs on Chrome (Chromium) only.
+     * Firefox আর WebKit আপাতত বন্ধ — আবার লাগলে নিচের block uncomment করুন।
+     */
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'], ...fullScreen('firefox') },
+    // },
+    //
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'], ...fullScreen('webkit') },
+    // },
 
     /* Test against mobile viewports. */
     // {

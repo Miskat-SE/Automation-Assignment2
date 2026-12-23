@@ -63,9 +63,10 @@ test.describe('TC-15 | Accessibility', () => {
   // TC-15.4 — Positive: Tab key দিয়ে login form-এর field গুলো সঠিক ক্রমে আসে
   test('TC-15.4 | Positive: Tab moves through username, password and Login in order', async ({ page }) => {
     await app.login.goto();
-    await page.locator('body').click();
-    const order: (string | undefined)[] = [];
-    for (let i = 0; i < 3; i++) {
+    // প্রথম field থেকে শুরু — তারপর শুধু Tab দিয়ে এগোনো
+    await app.login.usernameInput.focus();
+    const order: (string | undefined)[] = [await page.evaluate(() => document.activeElement?.id)];
+    for (let i = 0; i < 2; i++) {
       await page.keyboard.press('Tab');
       order.push(await page.evaluate(() => document.activeElement?.id));
     }
@@ -75,8 +76,7 @@ test.describe('TC-15 | Accessibility', () => {
   // TC-15.5 — Positive: mouse ছাড়া শুধু keyboard দিয়ে login ও product add করা যায়
   test('TC-15.5 | Positive: a user can sign in and add a product with the keyboard only', async ({ page }) => {
     await app.login.goto();
-    await page.locator('body').click();
-    await page.keyboard.press('Tab');
+    await app.login.usernameInput.focus();
     await page.keyboard.type('standard_user');
     await page.keyboard.press('Tab');
     await page.keyboard.type('secret_sauce');

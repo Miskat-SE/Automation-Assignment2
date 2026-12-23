@@ -6,8 +6,6 @@
   "scripts": {
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium",
-    "test:firefox": "playwright test --project=firefox",
-    "test:webkit": "playwright test --project=webkit",
     "test:headed": "playwright test --headed --workers=1",
     "test:ui": "playwright test --ui",
     "test:debug": "playwright test --debug",
@@ -15,7 +13,7 @@
     "test:positive": "playwright test -g Positive",
     "test:negative": "playwright test -g Negative",
     "test:boundary": "playwright test -g Boundary",
-    "test:record": "playwright codegen https://www.saucedemo.com/ --target=playwright-test",
+    "test:record": "playwright codegen https://www.saucedemo.com/ --target=playwright-test --browser=chromium",
     "test:replay": "playwright test TEST-CASES/10-record-and-replay.spec.ts --headed --workers=1",
     "test:failed": "playwright test --last-failed",
     "report": "playwright show-report TEST-REPORT/playwright-report",
